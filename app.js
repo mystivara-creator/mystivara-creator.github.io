@@ -3,6 +3,8 @@
 
   const OWNER = "mystivara-creator";
   const REPOS = ["CoreFlow-Engine", "CoreSurface", "CoreType"];
+  const VALID_ROUTES = ["overview", "ecosystem", "architecture", "guide", "releases", "community"];
+  let revealObserver = null;
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -21,8 +23,7 @@
     } catch (_) {}
     const prefersDark =
       window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = saved || (prefersDark ? "dark" : "light");
-    applyTheme(initial);
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
 
     const btn = document.getElementById("theme-toggle");
     if (btn) {
@@ -35,6 +36,132 @@
         } catch (_) {}
       });
     }
+  }
+
+  function observeReveals(container) {
+    const els = Array.from(container.querySelectorAll(".reveal"));
+    if (!els.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    if (revealObserver) revealObserver.disconnect();
+    els.forEach((el) => el.classList.remove("is-visible"));
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
+    );
+
+    els.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+      revealObserver.observe(el);
+    });
+  }
+
+  function updateScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+    bar.style.width = `${pct.toFixed(1)}%`;
+
+    // Subtle Apple/Xiaomi hero depth parallax on Overview
+    const hero = document.getElementById("hero-parallax");
+    if (hero && hero.closest(".page-view.active")) {
+      const y = Math.min(window.scrollY, 320);
+      const scale = 1 - y * 0.00018;
+      const opacity = Math.max(0.35, 1 - y * 0.0018);
+      hero.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      hero.style.opacity = opacity.toFixed(3);
+    }
+  }
+
+  function navigateTo(route, updateHash) {
+    if (!VALID_ROUTES.includes(route)) route = "overview";
+
+    let activePage = null;
+    document.querySelectorAll(".page-view").forEach((view) => {
+      const match = view.dataset.page === route;
+      view.classList.toggle("active", match);
+      if (match) activePage = view;
+    });
+
+    document.querySelectorAll("[data-route]").forEach((el) => {
+      if (el.classList.contains("nav-link") || el.classList.contains("drawer-link")) {
+        el.classList.toggle("active", el.dataset.route === route);
+      }
+    });
+
+    if (updateHash) {
+      try {
+        history.replaceState(null, "", `#${route}`);
+      } catch (_) {}
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (activePage) observeReveals(activePage);
+    updateScrollProgress();
+  }
+
+  function initRouterAndDrawer() {
+    const btn = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("nav-drawer");
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
+
+    const setDrawerOpen = (open) => {
+      if (!btn || !drawer) return;
+      drawer.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (iconOpen && iconClose) {
+        iconOpen.classList.toggle("hidden", open);
+        iconClose.classList.toggle("hidden", !open);
+      }
+    };
+
+    if (btn && drawer) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setDrawerOpen(drawer.classList.contains("hidden"));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!drawer.classList.contains("hidden") && !drawer.contains(e.target) && !btn.contains(e.target)) {
+          setDrawerOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setDrawerOpen(false);
+      });
+    }
+
+    document.querySelectorAll("[data-route]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        setDrawerOpen(false);
+        navigateTo(link.dataset.route, true);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashRoute = (window.location.hash || "").replace(/^#/, "");
+      navigateTo(hashRoute || "overview", false);
+    });
+
+    const initialHash = (window.location.hash || "").replace(/^#/, "");
+    navigateTo(VALID_ROUTES.includes(initialHash) ? initialHash : "overview", false);
   }
 
   function formatSize(bytes) {
@@ -81,6 +208,9 @@
 
     if (tag && verEl) verEl.textContent = tag;
     if (tag && relTagEl) relTagEl.textContent = tag;
+    document.querySelectorAll(`[data-ver-mirror="${repo}"]`).forEach((el) => {
+      if (tag) el.textContent = tag;
+    });
     if (relDateEl) relDateEl.textContent = formatDate(data.published_at);
     if (dlBtn) {
       dlBtn.href = url;
@@ -129,9 +259,7 @@
           const data = await fetchLatestRelease(repo);
           renderRelease(repo, data);
           okCount += 1;
-        } catch (_) {
-          // Graceful static fallback already present in HTML
-        }
+        } catch (_) {}
       })
     );
 
@@ -141,45 +269,11 @@
     }
   }
 
-  function initMenuDrawer() {
-    const btn = document.getElementById("menu-toggle");
-    const drawer = document.getElementById("nav-drawer");
-    const iconOpen = document.getElementById("menu-icon-open");
-    const iconClose = document.getElementById("menu-icon-close");
-    if (!btn || !drawer) return;
-
-    const setOpen = (open) => {
-      drawer.classList.toggle("hidden", !open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (iconOpen && iconClose) {
-        iconOpen.classList.toggle("hidden", open);
-        iconClose.classList.toggle("hidden", !open);
-      }
-    };
-
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setOpen(drawer.classList.contains("hidden"));
-    });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!drawer.classList.contains("hidden") && !drawer.contains(e.target) && !btn.contains(e.target)) {
-        setOpen(false);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    initMenuDrawer();
+    initRouterAndDrawer();
     loadAllReleases();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
   });
 })();
