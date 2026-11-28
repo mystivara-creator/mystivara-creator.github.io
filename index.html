@@ -16,29 +16,38 @@
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mystivara-creator.github.io/" />
+  <link rel="icon" href="https://github.com/mystivara-creator.png?size=64" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261128b" />
+  <link rel="stylesheet" href="styles.css?v=20261128c" />
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#overview" data-route="overview" aria-label="Mystivara Home">
-        <span class="brand-mark" aria-hidden="true">M</span>
+      <a class="brand" id="brand-trigger" href="#top" aria-label="Mystivara Home">
+        <img
+          class="brand-avatar"
+          id="header-avatar"
+          src="https://github.com/mystivara-creator.png?size=96"
+          alt="Mystivara"
+          width="30"
+          height="30"
+          loading="eager"
+        />
         <span class="brand-name">Mystivara</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#overview" data-route="overview" class="nav-link active">Overview</a>
-        <a href="#ecosystem" data-route="ecosystem" class="nav-link">Ecosystem</a>
-        <a href="#architecture" data-route="architecture" class="nav-link">Architecture</a>
-        <a href="#guide" data-route="guide" class="nav-link">Install &amp; FAQ</a>
-        <a href="#releases" data-route="releases" class="nav-link">Releases</a>
-        <a href="#community" data-route="community" class="nav-link">Community</a>
+        <a href="#ecosystem" class="nav-link">Ecosystem</a>
+        <a href="#github-stats" class="nav-link">GitHub</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#guide" class="nav-link">Guide</a>
+        <a href="#releases" class="nav-link">Releases</a>
+        <a href="#community" class="nav-link">Community</a>
       </nav>
 
       <div class="header-actions">
@@ -71,17 +80,19 @@
     <!-- Scroll Progress Hairline -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Clean 3-Line Navigation Drawer (1 Menu = 1 Focused Page) -->
+    <!-- Structured 3-Line Navigation Drawer -->
     <div id="nav-drawer" class="nav-drawer hidden" role="dialog" aria-label="Site Navigation">
       <div class="wrap drawer-inner">
         <div class="drawer-col">
-          <span class="drawer-label">Pages</span>
-          <a href="#overview" data-route="overview" class="drawer-link active">01 · Overview</a>
-          <a href="#ecosystem" data-route="ecosystem" class="drawer-link">02 · Ecosystem &amp; Roadmap</a>
-          <a href="#architecture" data-route="architecture" class="drawer-link">03 · Architecture</a>
-          <a href="#guide" data-route="guide" class="drawer-link">04 · Install Guide &amp; FAQ</a>
-          <a href="#releases" data-route="releases" class="drawer-link">05 · Live Releases</a>
-          <a href="#community" data-route="community" class="drawer-link">06 · Community &amp; Socials</a>
+          <span class="drawer-label">On This Page</span>
+          <a href="#top" class="drawer-link">00 · Home</a>
+          <a href="#ecosystem" class="drawer-link">01 · Core Pillars &amp; Roadmap</a>
+          <a href="#github-stats" class="drawer-link">02 · Live GitHub Telemetry</a>
+          <a href="#architecture" class="drawer-link">03 · Orthogonal Architecture</a>
+          <a href="#guide" class="drawer-link">04 · Install Guide</a>
+          <a href="#releases" class="drawer-link">05 · Live Releases</a>
+          <a href="#faq" class="drawer-link">06 · FAQ</a>
+          <a href="#community" class="drawer-link">07 · Community &amp; Socials</a>
         </div>
         <div class="drawer-col">
           <span class="drawer-label">Direct Links</span>
@@ -96,648 +107,658 @@
   </header>
 
   <main id="top">
-    <!-- ==================== PAGE 1: OVERVIEW ==================== -->
-    <div class="page-view active" data-page="overview">
-      <section class="hero" id="hero-parallax">
-        <div class="wrap">
-          <p class="eyebrow reveal">Mystivara Ecosystem · HyperOS 1–4 &amp; Android 12–17</p>
-          <h1 class="reveal">Precision system engineering built to run cleanly together.</h1>
-          <p class="hero-lead reveal">
-            Three independent, hardware-orthogonal modules engineered with native C++20,
-            strict POSIX safety, and automated CI verification — delivering flagship responsiveness,
-            unlocked Xiaomi capabilities, and authentic Apple CoreText typography without bloat.
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero-parallax">
+      <div class="wrap">
+        <div class="founder-row reveal">
+          <img
+            class="founder-avatar"
+            id="hero-avatar"
+            src="https://github.com/mystivara-creator.png?size=160"
+            alt="Mystivara GitHub Avatar"
+            width="52"
+            height="52"
+          />
+          <div>
+            <p class="founder-name">Mystivara <span class="founder-handle">@mystivara-creator</span></p>
+            <p class="founder-role">Independent Developer · Android Systems &amp; Native Engineering</p>
+          </div>
+        </div>
+
+        <h1 class="reveal">Precision system engineering built to run cleanly together.</h1>
+        <p class="hero-lead reveal">
+          Three independent, hardware-orthogonal modules engineered with native C++20,
+          strict POSIX safety, and automated CI verification — delivering flagship responsiveness,
+          unlocked Xiaomi capabilities, and authentic Apple CoreText typography without bloat.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#ecosystem">Explore the 3 Pillars</a>
+          <a class="btn btn-secondary" href="#releases">Latest Releases</a>
+          <a class="btn btn-secondary" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
+            Telegram Channel
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/mystivara-creator" target="_blank" rel="noopener noreferrer">
+            GitHub Profile →
+          </a>
+        </div>
+
+        <dl class="hero-metrics reveal">
+          <div class="metric-item">
+            <dt>Architecture</dt>
+            <dd>Native C++20 &amp; POSIX</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Compatibility</dt>
+            <dd>HyperOS 1–4 · Android 12–17</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Root Managers</dt>
+            <dd>Magisk · KSU · KSU-Next · APatch</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Release Pipeline</dt>
+            <dd>Automated CI + SHA-256</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== 01 · 3 PILLARS ECOSYSTEM & ROADMAP ==================== -->
+    <section id="ecosystem" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 · Core Pillars</p>
+          <h2>Three specialized engines. Zero overlap.</h2>
+          <p class="section-sub">
+            Each module owns a strictly isolated domain of the Android stack — so you can flash one
+            standalone or combine all three with zero namespace collision.
           </p>
-
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#ecosystem" data-route="ecosystem">Explore Ecosystem</a>
-            <a class="btn btn-secondary" href="#releases" data-route="releases">Download Releases</a>
-            <a class="btn btn-ghost" href="#community" data-route="community">Community &amp; Support →</a>
-          </div>
-
-          <dl class="hero-metrics reveal">
-            <div class="metric-item">
-              <dt>Architecture</dt>
-              <dd>Native C++20 &amp; POSIX</dd>
-            </div>
-            <div class="metric-item">
-              <dt>Compatibility</dt>
-              <dd>HyperOS 1–4 · Android 12–17</dd>
-            </div>
-            <div class="metric-item">
-              <dt>Root Managers</dt>
-              <dd>Magisk · KSU · KSU-Next · APatch</dd>
-            </div>
-            <div class="metric-item">
-              <dt>Release Pipeline</dt>
-              <dd>Automated CI + SHA-256</dd>
-            </div>
-          </dl>
         </div>
-      </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">At a Glance</p>
-            <h2>Three pillars. One cohesive standard.</h2>
-            <p class="section-sub">
-              Select any pillar to explore technical specifications, orthogonal boundaries, or grab
-              the latest automated CI release.
+        <div class="pillar-list">
+          <article class="pillar-card reveal" id="card-coreflow">
+            <div class="pillar-top">
+              <div>
+                <span class="pillar-index">01 · Flagship System Engine</span>
+                <h3>CoreFlow-Engine</h3>
+              </div>
+              <span class="ver-tag" id="ver-CoreFlow-Engine">v6.1.1</span>
+            </div>
+            <p class="pillar-desc">
+              Our founding project and performance backbone. A next-generation native C++ system
+              framework delivering real-time dynamic kernel, scheduler, and thermal tuning with
+              zero sub-shell polling overhead — designed to optionally cooperate with
+              <a class="inline-link" href="https://github.com/mystivara-creator/Umbrella-Project" target="_blank" rel="noopener noreferrer">Umbrella Kernel</a>.
             </p>
-          </div>
-
-          <div class="overview-grid">
-            <a class="overview-card reveal" href="#ecosystem" data-route="ecosystem">
-              <div class="overview-top">
-                <span class="pillar-index">01 · System Engine</span>
-                <span class="ver-tag" data-ver-mirror="CoreFlow-Engine">v6.1.1</span>
+            <ul class="spec-list">
+              <li>Native C++ autonomous runtime with zero sub-shell fork storms</li>
+              <li>Adaptive CPU/GPU/scheduler &amp; thermal balance tuned for daily fluidity</li>
+              <li>Clean, reversible architecture built for long-term stability</li>
+            </ul>
+            <div class="pillar-foot">
+              <div class="pillar-actions">
+                <a class="btn btn-primary btn-sm" id="dl-CoreFlow-Engine" href="https://github.com/mystivara-creator/CoreFlow-Engine/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Download Latest
+                </a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreFlow-Engine" target="_blank" rel="noopener noreferrer">
+                  Source Code
+                </a>
               </div>
-              <h3>CoreFlow-Engine</h3>
-              <p>Native C++ autonomous kernel, scheduler, and thermal framework with zero sub-shell overhead.</p>
-              <span class="overview-cta">Explore pillar →</span>
+              <span class="meta-mono" id="meta-CoreFlow-Engine">C++ · Autonomous Kernel &amp; OS Tuning</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal" id="card-coresurface">
+            <div class="pillar-top">
+              <div>
+                <span class="pillar-index">02 · Flagship Feature Unlock</span>
+                <h3>CoreSurface</h3>
+              </div>
+              <span class="ver-tag" id="ver-CoreSurface">v1.2.0</span>
+            </div>
+            <p class="pillar-desc">
+              A clean, lightweight Xiaomi flagship feature unlock module built for Xiaomi, Redmi,
+              and POCO devices — unlocking native HyperOS visual and system capabilities without
+              heavy runtime overhead or invasive system edits.
+            </p>
+            <ul class="spec-list">
+              <li>Unlocks Xiaomi flagship HyperOS features across Redmi &amp; POCO hardware</li>
+              <li>Pure overlay &amp; property-driven — zero background daemon overhead</li>
+              <li>Safe, modular, and easy to maintain across HyperOS updates</li>
+            </ul>
+            <div class="pillar-foot">
+              <div class="pillar-actions">
+                <a class="btn btn-primary btn-sm" id="dl-CoreSurface" href="https://github.com/mystivara-creator/CoreSurface/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Download Latest
+                </a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreSurface" target="_blank" rel="noopener noreferrer">
+                  Source Code
+                </a>
+              </div>
+              <span class="meta-mono" id="meta-CoreSurface">Shell · Xiaomi / Redmi / POCO</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal" id="card-coretype">
+            <div class="pillar-top">
+              <div>
+                <span class="pillar-index">03 · CoreText-Parity Typography</span>
+                <h3>CoreType</h3>
+              </div>
+              <span class="ver-tag" id="ver-CoreType">v1.2.1</span>
+            </div>
+            <p class="pillar-desc">
+              Native Apple CoreText-parity San Francisco Pro &amp; Apple iOS 26.4 Color Emoji engine
+              for HyperOS 1–4 &amp; Android 12–17 (ARM64). Combines Dual-Optical variable masters,
+              dynamic <code>opsz</code> GPOS <code>FeatureVariations</code> (−46 → −26 UPM), a
+              102 KB C++20 <code>epoll</code>/<code>inotify</code> watcher, and an iOS 27 Liquid Glass WebUI.
+            </p>
+            <ul class="spec-list">
+              <li>Dynamic <code>opsz</code> tracking + Semi-Display GMS Bold + 4:1 CJK vertical parity</li>
+              <li>Zero-polling C++20 <code>coretype-watchd</code> (&lt; 370 KB private RAM, 0 wakelock)</li>
+              <li>KernelSU-umount-safe stock-slot mapping, Bootloop Guard &amp; OTA auto-resync</li>
+            </ul>
+            <div class="pillar-foot">
+              <div class="pillar-actions">
+                <a class="btn btn-primary btn-sm" id="dl-CoreType" href="https://github.com/mystivara-creator/CoreType/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Download Latest
+                </a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreType" target="_blank" rel="noopener noreferrer">
+                  Source Code
+                </a>
+              </div>
+              <span class="meta-mono" id="meta-CoreType">C++20 / Python / Shell · Lite &amp; Full</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Companion Projects -->
+        <div class="sub-block reveal">
+          <p class="eyebrow">Companion Kernel &amp; Research</p>
+          <div class="companion-grid">
+            <a class="companion-card" href="https://github.com/mystivara-creator/Umbrella-Project" target="_blank" rel="noopener noreferrer">
+              <div class="companion-head">
+                <strong>Umbrella-Project</strong>
+                <span class="meta-mono">Kernel</span>
+              </div>
+              <p>Device-specific Android/Linux kernel engineered for measurable responsiveness, energy efficiency, and direct cooperation with CoreFlow.</p>
             </a>
-
-            <a class="overview-card reveal" href="#ecosystem" data-route="ecosystem">
-              <div class="overview-top">
-                <span class="pillar-index">02 · Feature Unlock</span>
-                <span class="ver-tag" data-ver-mirror="CoreSurface">v1.2.0</span>
+            <a class="companion-card" href="https://github.com/mystivara-creator/Android-Kernel-Builder" target="_blank" rel="noopener noreferrer">
+              <div class="companion-head">
+                <strong>Android-Kernel-Builder</strong>
+                <span class="meta-mono">CI / TypeScript</span>
               </div>
-              <h3>CoreSurface</h3>
-              <p>Clean, zero-daemon Xiaomi flagship feature unlock module for Xiaomi, Redmi, and POCO devices.</p>
-              <span class="overview-cta">Explore pillar →</span>
+              <p>Automated Android kernel compilation pipeline powered by GitHub Actions for repeatable, clean builds.</p>
             </a>
-
-            <a class="overview-card reveal" href="#ecosystem" data-route="ecosystem">
-              <div class="overview-top">
-                <span class="pillar-index">03 · Typography</span>
-                <span class="ver-tag" data-ver-mirror="CoreType">v1.2.1</span>
+            <a class="companion-card" href="https://github.com/mystivara-creator/Kunzite-CoreFlow" target="_blank" rel="noopener noreferrer">
+              <div class="companion-head">
+                <strong>Kunzite-CoreFlow</strong>
+                <span class="meta-mono">Device R&amp;D</span>
               </div>
-              <h3>CoreType</h3>
-              <p>Apple CoreText-parity SF Pro (dynamic <code>opsz</code> GPOS) + iOS 26.4 Emoji + iOS 27 Liquid Glass WebUI.</p>
-              <span class="overview-cta">Explore pillar →</span>
+              <p>Hardware-calibrated WALT governor, GPU power tuning, and Deep Sleep efficiency research for Redmi Note 15 5G (kunzite).</p>
             </a>
           </div>
         </div>
-      </section>
 
-      <section class="section section-alt">
-        <div class="wrap">
-          <div class="editorial-banner reveal">
+        <!-- Upcoming Projects -->
+        <div class="sub-block upcoming-block reveal" id="upcoming">
+          <div class="upcoming-head">
             <div>
-              <p class="eyebrow">What's Next</p>
-              <h2>More native projects are on the way.</h2>
+              <p class="eyebrow">In Development · What's Next</p>
+              <h3>More Mystivara projects are on the way.</h3>
               <p class="section-sub">
-                CoreFlow, CoreSurface, and CoreType are the foundation of a growing independent
-                ecosystem — with next-gen kernel synergy and new standalone pillars in active research.
+                CoreFlow, CoreSurface, and CoreType are only the foundation. New native Android &amp;
+                HyperOS engineering projects are actively being researched and planned — staying true
+                to our zero-bloat, hardware-orthogonal philosophy.
               </p>
             </div>
-            <div class="hero-actions" style="margin-top:0">
-              <a class="btn btn-primary" href="#ecosystem" data-route="ecosystem">View Roadmap</a>
-              <a class="btn btn-secondary" href="#guide" data-route="guide">Install Guide</a>
+            <a class="btn btn-secondary btn-sm" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
+              Follow Updates on Telegram →
+            </a>
+          </div>
+          <div class="upcoming-grid">
+            <div class="upcoming-card">
+              <span class="status-tag">Active Evolution</span>
+              <h4>CoreFlow-Engine Next-Gen</h4>
+              <p>Expanding our flagship native C++ engine with broader chipset telemetry, refined thermal curves, and deeper Umbrella Kernel synergy.</p>
+            </div>
+            <div class="upcoming-card">
+              <span class="status-tag">Planned R&amp;D</span>
+              <h4>New Ecosystem Pillars</h4>
+              <p>Exploring future standalone modules for tactile/haptics refinement, clean audio pipelines, and native device diagnostics — built only when measurable.</p>
+            </div>
+            <div class="upcoming-card">
+              <span class="status-tag">Community Driven</span>
+              <h4>Broader OS Expansion</h4>
+              <p>CoreType v1.2.1 is now a mature HyperOS 1–4 release; future cross-ROM expansion will be driven directly by community feedback and real-device reports.</p>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- ==================== PAGE 2: ECOSYSTEM & ROADMAP ==================== -->
-    <div class="page-view" data-page="ecosystem">
-      <section class="section page-top">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">01 · Core Pillars</p>
-            <h1>Three specialized engines. Zero overlap.</h1>
+    <!-- ==================== 02 · LIVE GITHUB STATS & ENGINEERING TELEMETRY ==================== -->
+    <section id="github-stats" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow">02 · Live GitHub Telemetry</p>
+            <h2>Verified open-source footprint.</h2>
             <p class="section-sub">
-              Each module owns a strictly isolated domain of the Android stack — so you can flash one
-              standalone or combine all three with zero namespace collision.
+              Real-time metrics pulled directly from the GitHub API for
+              <a class="inline-link" href="https://github.com/mystivara-creator" target="_blank" rel="noopener noreferrer">@mystivara-creator</a>.
             </p>
           </div>
+          <span class="sync-status" id="gh-sync-status">Fetching GitHub API…</span>
+        </div>
 
-          <div class="pillar-list">
-            <article class="pillar-card reveal" id="card-coreflow">
-              <div class="pillar-top">
-                <div>
-                  <span class="pillar-index">01 · Flagship System Engine</span>
-                  <h3>CoreFlow-Engine</h3>
-                </div>
-                <span class="ver-tag" id="ver-CoreFlow-Engine">v6.1.1</span>
-              </div>
-              <p class="pillar-desc">
-                Our founding project and performance backbone. A next-generation native C++ system
-                framework delivering real-time dynamic kernel, scheduler, and thermal tuning with
-                zero sub-shell polling overhead — designed to optionally cooperate with
-                <a class="inline-link" href="https://github.com/mystivara-creator/Umbrella-Project" target="_blank" rel="noopener noreferrer">Umbrella Kernel</a>.
-              </p>
-              <ul class="spec-list">
-                <li>Native C++ autonomous runtime with zero sub-shell fork storms</li>
-                <li>Adaptive CPU/GPU/scheduler &amp; thermal balance tuned for daily fluidity</li>
-                <li>Clean, reversible architecture built for long-term stability</li>
-              </ul>
-              <div class="pillar-foot">
-                <div class="pillar-actions">
-                  <a class="btn btn-primary btn-sm" id="dl-CoreFlow-Engine" href="https://github.com/mystivara-creator/CoreFlow-Engine/releases/latest" target="_blank" rel="noopener noreferrer">
-                    Download Latest
-                  </a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreFlow-Engine" target="_blank" rel="noopener noreferrer">
-                    Source Code
-                  </a>
-                </div>
-                <span class="meta-mono">C++ · Autonomous Kernel &amp; OS Tuning</span>
-              </div>
-            </article>
-
-            <article class="pillar-card reveal" id="card-coresurface">
-              <div class="pillar-top">
-                <div>
-                  <span class="pillar-index">02 · Flagship Feature Unlock</span>
-                  <h3>CoreSurface</h3>
-                </div>
-                <span class="ver-tag" id="ver-CoreSurface">v1.2.0</span>
-              </div>
-              <p class="pillar-desc">
-                A clean, lightweight Xiaomi flagship feature unlock module built for Xiaomi, Redmi,
-                and POCO devices — unlocking native HyperOS visual and system capabilities without
-                heavy runtime overhead or invasive system edits.
-              </p>
-              <ul class="spec-list">
-                <li>Unlocks Xiaomi flagship HyperOS features across Redmi &amp; POCO hardware</li>
-                <li>Pure overlay &amp; property-driven — zero background daemon overhead</li>
-                <li>Safe, modular, and easy to maintain across HyperOS updates</li>
-              </ul>
-              <div class="pillar-foot">
-                <div class="pillar-actions">
-                  <a class="btn btn-primary btn-sm" id="dl-CoreSurface" href="https://github.com/mystivara-creator/CoreSurface/releases/latest" target="_blank" rel="noopener noreferrer">
-                    Download Latest
-                  </a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreSurface" target="_blank" rel="noopener noreferrer">
-                    Source Code
-                  </a>
-                </div>
-                <span class="meta-mono">Shell · Xiaomi / Redmi / POCO</span>
-              </div>
-            </article>
-
-            <article class="pillar-card reveal" id="card-coretype">
-              <div class="pillar-top">
-                <div>
-                  <span class="pillar-index">03 · CoreText-Parity Typography</span>
-                  <h3>CoreType</h3>
-                </div>
-                <span class="ver-tag" id="ver-CoreType">v1.2.1</span>
-              </div>
-              <p class="pillar-desc">
-                Native Apple CoreText-parity San Francisco Pro &amp; Apple iOS 26.4 Color Emoji engine
-                for HyperOS 1–4 &amp; Android 12–17 (ARM64). Combines Dual-Optical variable masters,
-                dynamic <code>opsz</code> GPOS <code>FeatureVariations</code> (−46 → −26 UPM), a
-                102 KB C++20 <code>epoll</code>/<code>inotify</code> watcher, and an iOS 27 Liquid Glass WebUI.
-              </p>
-              <ul class="spec-list">
-                <li>Dynamic <code>opsz</code> tracking + Semi-Display GMS Bold + 4:1 CJK vertical parity</li>
-                <li>Zero-polling C++20 <code>coretype-watchd</code> (&lt; 370 KB private RAM, 0 wakelock)</li>
-                <li>KernelSU-umount-safe stock-slot mapping, Bootloop Guard &amp; OTA auto-resync</li>
-              </ul>
-              <div class="pillar-foot">
-                <div class="pillar-actions">
-                  <a class="btn btn-primary btn-sm" id="dl-CoreType" href="https://github.com/mystivara-creator/CoreType/releases/latest" target="_blank" rel="noopener noreferrer">
-                    Download Latest
-                  </a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/mystivara-creator/CoreType" target="_blank" rel="noopener noreferrer">
-                    Source Code
-                  </a>
-                </div>
-                <span class="meta-mono">C++20 / Python / Shell · Lite &amp; Full</span>
-              </div>
-            </article>
+        <div class="gh-stats-grid reveal">
+          <div class="gh-stat-card">
+            <span class="gh-stat-label">Public Repositories</span>
+            <strong class="gh-stat-value" id="gh-repos">15</strong>
+            <span class="gh-stat-sub">Open-source modules &amp; R&amp;D</span>
           </div>
-
-          <div class="sub-block reveal">
-            <p class="eyebrow">Companion Kernel &amp; Research</p>
-            <div class="companion-grid">
-              <a class="companion-card" href="https://github.com/mystivara-creator/Umbrella-Project" target="_blank" rel="noopener noreferrer">
-                <div class="companion-head">
-                  <strong>Umbrella-Project</strong>
-                  <span class="meta-mono">Kernel</span>
-                </div>
-                <p>Device-specific Android/Linux kernel engineered for measurable responsiveness, energy efficiency, and direct cooperation with CoreFlow.</p>
-              </a>
-              <a class="companion-card" href="https://github.com/mystivara-creator/Android-Kernel-Builder" target="_blank" rel="noopener noreferrer">
-                <div class="companion-head">
-                  <strong>Android-Kernel-Builder</strong>
-                  <span class="meta-mono">CI / TypeScript</span>
-                </div>
-                <p>Automated Android kernel compilation pipeline powered by GitHub Actions for repeatable, clean builds.</p>
-              </a>
-              <a class="companion-card" href="https://github.com/mystivara-creator/Kunzite-CoreFlow" target="_blank" rel="noopener noreferrer">
-                <div class="companion-head">
-                  <strong>Kunzite-CoreFlow</strong>
-                  <span class="meta-mono">Device R&amp;D</span>
-                </div>
-                <p>Hardware-calibrated WALT governor, GPU power tuning, and Deep Sleep efficiency research for Redmi Note 15 5G (kunzite).</p>
-              </a>
-            </div>
+          <div class="gh-stat-card">
+            <span class="gh-stat-label">Total GitHub Stars</span>
+            <strong class="gh-stat-value" id="gh-stars">12</strong>
+            <span class="gh-stat-sub">Across Mystivara repos</span>
           </div>
-
-          <div class="sub-block upcoming-block reveal">
-            <div class="upcoming-head">
-              <div>
-                <p class="eyebrow">In Development · What's Next</p>
-                <h3>More Mystivara projects are on the way.</h3>
-                <p class="section-sub">
-                  New native Android &amp; HyperOS engineering projects are actively being researched
-                  and planned — staying true to our zero-bloat, hardware-orthogonal philosophy.
-                </p>
-              </div>
-              <a class="btn btn-secondary btn-sm" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
-                Follow Updates on Telegram →
-              </a>
-            </div>
-            <div class="upcoming-grid">
-              <div class="upcoming-card">
-                <span class="status-tag">Active Evolution</span>
-                <h4>CoreFlow-Engine Next-Gen</h4>
-                <p>Expanding our flagship native C++ engine with broader chipset telemetry, refined thermal curves, and deeper Umbrella Kernel synergy.</p>
-              </div>
-              <div class="upcoming-card">
-                <span class="status-tag">Planned R&amp;D</span>
-                <h4>New Ecosystem Pillars</h4>
-                <p>Exploring future standalone modules for tactile/haptics refinement, clean audio pipelines, and native device diagnostics — built only when measurable.</p>
-              </div>
-              <div class="upcoming-card">
-                <span class="status-tag">Community Driven</span>
-                <h4>Broader OS Expansion</h4>
-                <p>CoreType v1.2.1 is now a mature HyperOS 1–4 release; future cross-ROM expansion will be driven directly by community feedback and real-device reports.</p>
-              </div>
-            </div>
+          <div class="gh-stat-card">
+            <span class="gh-stat-label">Release Downloads</span>
+            <strong class="gh-stat-value" id="gh-downloads">—</strong>
+            <span class="gh-stat-sub">CoreFlow · CoreSurface · CoreType</span>
+          </div>
+          <div class="gh-stat-card">
+            <span class="gh-stat-label">GitHub Followers</span>
+            <strong class="gh-stat-value" id="gh-followers">1</strong>
+            <span class="gh-stat-sub" id="gh-since">Active since 2026</span>
           </div>
         </div>
-      </section>
-    </div>
 
-    <!-- ==================== PAGE 3: ARCHITECTURE ==================== -->
-    <div class="page-view" data-page="architecture">
-      <section class="section page-top">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">02 · Engineering Principles &amp; System Design</p>
-            <h1>Orthogonal by design — zero module conflict.</h1>
-            <p class="section-sub">
-              Every Mystivara module follows four strict engineering rules and stays strictly within
-              its own subsystem boundary so running the full stack never causes competing mounts or tuning fights.
+        <div class="gh-stack-card reveal">
+          <div class="gh-stack-head">
+            <strong>Primary Language Distribution</strong>
+            <span class="meta-mono" id="gh-top-langs">C++ · Shell · Python · TypeScript · Kotlin</span>
+          </div>
+          <div class="lang-bar" id="gh-lang-bar" aria-label="GitHub repository language distribution">
+            <span style="width:30%;background:#0066cc"></span>
+            <span style="width:26%;background:#137a3a"></span>
+            <span style="width:20%;background:#c27803"></span>
+            <span style="width:14%;background:#5b6577"></span>
+            <span style="width:10%;background:#8b949e"></span>
+          </div>
+          <div class="gh-repo-pulse" id="gh-repo-pulse">
+            <span class="meta-mono">Recently updated repositories load automatically from GitHub API…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 · PHILOSOPHY & ORTHOGONAL ARCHITECTURE ==================== -->
+    <section id="architecture" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 · Engineering Principles &amp; System Design</p>
+          <h2>Orthogonal by design — zero module conflict.</h2>
+          <p class="section-sub">
+            Every Mystivara module follows four strict engineering rules and stays strictly within
+            its own subsystem boundary so running the full stack never causes competing mounts or tuning fights.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card reveal">
+            <span class="principle-num">01</span>
+            <h3>Native Event-Driven Over Polling</h3>
+            <p>Where runtime observation is required, we write lean C++20 daemons (<code>epoll</code>, <code>inotify</code>, <code>timerfd</code>) instead of wasteful shell <code>while true</code> loops.</p>
+          </div>
+          <div class="principle-card reveal">
+            <span class="principle-num">02</span>
+            <h3>Measurable, Zero-Gimmick Tuning</h3>
+            <p>Every change is backed by real telemetry — HarfBuzz glyph shaping, <code>/proc/self/mountinfo</code> anti-duplication, private RAM metrics, and real-device diagnostics.</p>
+          </div>
+          <div class="principle-card reveal">
+            <span class="principle-num">03</span>
+            <h3>Hardware-Orthogonal Boundaries</h3>
+            <p><code>CoreFlow</code> handles kernel/scheduler tuning, <code>CoreSurface</code> unlocks HyperOS capabilities, and <code>CoreType</code> owns typography &amp; emoji in <code>/dev/.coretype/</code>.</p>
+          </div>
+          <div class="principle-card reveal">
+            <span class="principle-num">04</span>
+            <h3>OTA-Safe &amp; Fully Reversible</h3>
+            <p>Stock-slot mapping, Bootloop Guards, OTA fingerprint resync, and clean uninstallers ensure your device always recovers safely back to stock.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-top:28px">
+          <table class="arch-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Subsystem Domain</th>
+                <th>Runtime Footprint</th>
+                <th>Isolation Guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CoreFlow-Engine</strong></td>
+                <td><code>/sys</code> &amp; <code>/proc</code> scheduler, CPU/GPU &amp; thermal</td>
+                <td>Native C++ daemon</td>
+                <td>Never modifies font XMLs or display overlays</td>
+              </tr>
+              <tr>
+                <td><strong>CoreSurface</strong></td>
+                <td>HyperOS flagship feature flags &amp; overlays</td>
+                <td>0 KB (boot-time overlay)</td>
+                <td>Zero runtime process, zero kernel sysfs writes</td>
+              </tr>
+              <tr>
+                <td><strong>CoreType</strong></td>
+                <td><code>/dev/.coretype/</code>, font XMLs, GMS font &amp; emoji binds</td>
+                <td>C++20 <code>epoll</code> (~368 KB private)</td>
+                <td>Never touches <code>/sys</code> or <code>/proc</code> hardware tuning</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 · INSTALLATION & SAFETY GUIDE ==================== -->
+    <section id="guide" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 · Quick Start</p>
+          <h2>Install cleanly in under 2 minutes.</h2>
+          <p class="section-sub">
+            Works natively across Magisk, KernelSU, KernelSU-Next, and APatch with full WebUI
+            support in KSU / APatch / MMRL.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <span class="step-num">Step 01</span>
+            <h3>Download Verified ZIP</h3>
+            <p>Grab the latest CI-built release from the Release Center below and verify the SHA-256 checksum if desired.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">Step 02</span>
+            <h3>Flash in Root Manager</h3>
+            <p>Install via Magisk, KernelSU, KernelSU-Next, or APatch. Modules validate your architecture &amp; ROM automatically.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">Step 03</span>
+            <h3>Reboot Once</h3>
+            <p>Reboot cleanly. CoreType's Bootloop Guard disarms automatically once <code>sys.boot_completed=1</code> is reached.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">Step 04</span>
+            <h3>Tune via WebUI</h3>
+            <p>Open the module WebUI to adjust profiles, curves, live telemetry, or export one-tap diagnostic reports.</p>
+          </li>
+        </ol>
+
+        <div class="callout-grid reveal">
+          <div class="callout-card">
+            <h3>KernelSU / KernelSU-Next Best Practice</h3>
+            <p>
+              Keep global <strong>Umount modules</strong> set to <strong>OFF</strong> (with Superuser <strong>OFF</strong>)
+              for everyday apps where you want CoreType SF Pro &amp; Apple iOS Emoji, and enable
+              <strong>Custom → Umount modules = ON</strong> exclusively for banking &amp; e-wallet apps.
             </p>
           </div>
-
-          <div class="principles-grid">
-            <div class="principle-card reveal">
-              <span class="principle-num">01</span>
-              <h3>Native Event-Driven Over Polling</h3>
-              <p>Where runtime observation is required, we write lean C++20 daemons (<code>epoll</code>, <code>inotify</code>, <code>timerfd</code>) instead of wasteful shell <code>while true</code> loops.</p>
-            </div>
-            <div class="principle-card reveal">
-              <span class="principle-num">02</span>
-              <h3>Measurable, Zero-Gimmick Tuning</h3>
-              <p>Every change is backed by real telemetry — HarfBuzz glyph shaping, <code>/proc/self/mountinfo</code> anti-duplication, private RAM metrics, and real-device diagnostics.</p>
-            </div>
-            <div class="principle-card reveal">
-              <span class="principle-num">03</span>
-              <h3>Hardware-Orthogonal Boundaries</h3>
-              <p><code>CoreFlow</code> handles kernel/scheduler tuning, <code>CoreSurface</code> unlocks HyperOS capabilities, and <code>CoreType</code> owns typography &amp; emoji in <code>/dev/.coretype/</code>.</p>
-            </div>
-            <div class="principle-card reveal">
-              <span class="principle-num">04</span>
-              <h3>OTA-Safe &amp; Fully Reversible</h3>
-              <p>Stock-slot mapping, Bootloop Guards, OTA fingerprint resync, and clean uninstallers ensure your device always recovers safely back to stock.</p>
-            </div>
-          </div>
-
-          <div class="table-wrap reveal" style="margin-top:28px">
-            <table class="arch-table">
-              <thead>
-                <tr>
-                  <th>Module</th>
-                  <th>Subsystem Domain</th>
-                  <th>Runtime Footprint</th>
-                  <th>Isolation Guarantee</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>CoreFlow-Engine</strong></td>
-                  <td><code>/sys</code> &amp; <code>/proc</code> scheduler, CPU/GPU &amp; thermal</td>
-                  <td>Native C++ daemon</td>
-                  <td>Never modifies font XMLs or display overlays</td>
-                </tr>
-                <tr>
-                  <td><strong>CoreSurface</strong></td>
-                  <td>HyperOS flagship feature flags &amp; overlays</td>
-                  <td>0 KB (boot-time overlay)</td>
-                  <td>Zero runtime process, zero kernel sysfs writes</td>
-                </tr>
-                <tr>
-                  <td><strong>CoreType</strong></td>
-                  <td><code>/dev/.coretype/</code>, font XMLs, GMS font &amp; emoji binds</td>
-                  <td>C++20 <code>epoll</code> (~368 KB private)</td>
-                  <td>Never touches <code>/sys</code> or <code>/proc</code> hardware tuning</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ==================== PAGE 4: INSTALL GUIDE & FAQ ==================== -->
-    <div class="page-view" data-page="guide">
-      <section class="section page-top">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">03 · Quick Start &amp; Safety</p>
-            <h1>Install cleanly in under 2 minutes.</h1>
-            <p class="section-sub">
-              Works natively across Magisk, KernelSU, KernelSU-Next, and APatch with full WebUI
-              support in KSU / APatch / MMRL.
+          <div class="callout-card">
+            <h3>HyperOS OTA &amp; Recovery Safety</h3>
+            <p>
+              After a HyperOS OTA update, CoreType automatically detects the new <code>ro.build.fingerprint</code>
+              pre-Zygote and re-snapshots stock font XMLs. If two consecutive boots fail, the Bootloop Guard
+              auto-disables the module cleanly.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <ol class="steps-grid">
-            <li class="step-card reveal">
-              <span class="step-num">Step 01</span>
-              <h3>Download Verified ZIP</h3>
-              <p>Grab the latest CI-built release from the Releases page and verify the SHA-256 checksum if desired.</p>
-            </li>
-            <li class="step-card reveal">
-              <span class="step-num">Step 02</span>
-              <h3>Flash in Root Manager</h3>
-              <p>Install via Magisk, KernelSU, KernelSU-Next, or APatch. Modules validate your architecture &amp; ROM automatically.</p>
-            </li>
-            <li class="step-card reveal">
-              <span class="step-num">Step 03</span>
-              <h3>Reboot Once</h3>
-              <p>Reboot cleanly. CoreType's Bootloop Guard disarms automatically once <code>sys.boot_completed=1</code> is reached.</p>
-            </li>
-            <li class="step-card reveal">
-              <span class="step-num">Step 04</span>
-              <h3>Tune via WebUI</h3>
-              <p>Open the module WebUI to adjust profiles, curves, live telemetry, or export one-tap diagnostic reports.</p>
-            </li>
-          </ol>
+    <!-- ==================== 05 · LIVE RELEASES ==================== -->
+    <section id="releases" class="section">
+      <div class="wrap">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow">05 · Release Center</p>
+            <h2>Live GitHub Releases</h2>
+            <p class="section-sub">
+              Automatically synced with GitHub Releases — every new version tag published via CI
+              appears here immediately.
+            </p>
+          </div>
+          <span class="sync-status" id="release-sync-status">Checking GitHub…</span>
+        </div>
 
-          <div class="callout-grid reveal">
-            <div class="callout-card">
-              <h3>KernelSU / KernelSU-Next Best Practice</h3>
-              <p>
-                Keep global <strong>Umount modules</strong> set to <strong>OFF</strong> (with Superuser <strong>OFF</strong>)
-                for everyday apps where you want CoreType SF Pro &amp; Apple iOS Emoji, and enable
-                <strong>Custom → Umount modules = ON</strong> exclusively for banking &amp; e-wallet apps.
-              </p>
+        <div class="release-grid" id="release-grid">
+          <div class="release-card reveal" data-repo="CoreFlow-Engine">
+            <div class="release-head">
+              <strong>CoreFlow-Engine</strong>
+              <span class="ver-tag" id="rel-tag-CoreFlow-Engine">v6.1.1</span>
             </div>
-            <div class="callout-card">
-              <h3>HyperOS OTA &amp; Recovery Safety</h3>
-              <p>
-                After a HyperOS OTA update, CoreType automatically detects the new <code>ro.build.fingerprint</code>
-                pre-Zygote and re-snapshots stock font XMLs. If two consecutive boots fail, the Bootloop Guard
-                auto-disables the module cleanly.
-              </p>
+            <p class="release-date" id="rel-date-CoreFlow-Engine">Latest stable release</p>
+            <div class="release-assets" id="rel-assets-CoreFlow-Engine">
+              <a class="asset-link" href="https://github.com/mystivara-creator/CoreFlow-Engine/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span>View Release Assets</span>
+                <span>→</span>
+              </a>
             </div>
           </div>
 
-          <div class="sub-block reveal">
-            <p class="eyebrow">Frequently Asked Questions</p>
-            <div class="faq-list">
-              <details class="faq-item" open>
-                <summary>Can I run CoreFlow-Engine, CoreSurface, and CoreType together?</summary>
-                <p>
-                  Yes. All three modules are engineered to be 100% orthogonal. CoreFlow manages kernel/scheduler
-                  tuning, CoreSurface unlocks HyperOS features at boot, and CoreType operates strictly on font
-                  XMLs and <code>/dev/.coretype/</code> with zero overlap.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Will banking or e-wallet apps crash when using CoreType on KernelSU-Next?</summary>
-                <p>
-                  No. CoreType maps all SF Pro masters exclusively onto existing stock <code>/system/fonts/</code>
-                  filenames (zero non-stock filenames in XML). When a banking app has <strong>Umount modules = ON</strong>,
-                  it seamlessly falls back to stock fonts with zero <code>minikin::Font::prepareFont</code> crashes.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Which HyperOS and Android versions are supported?</summary>
-                <p>
-                  CoreType supports <strong>HyperOS 1, 2, 3, and 4</strong> across <strong>Android 12–17 (ARM64)</strong>.
-                  CoreSurface targets Xiaomi, Redmi, and POCO devices running HyperOS, while CoreFlow-Engine supports
-                  modern Android ARM64 kernels.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Why do some Xiaomi apps like GetApps, App Vault, or Mi Browser still show MiSans?</summary>
-                <p>
-                  Those specific Xiaomi global apps hard-bundle signed <code>mi_sans_*.otf</code> files directly inside
-                  their <code>base.apk</code> resources instead of reading Android's system fonts. System UI, Settings,
-                  Play Store, Gmail, Chrome, Gboard, WhatsApp, and standard apps all render SF Pro cleanly.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Where can I report bugs, share diagnostics, or request support for another OS?</summary>
-                <p>
-                  Join our <a class="inline-link" href="https://t.me/VaraProjectsDiscussion" target="_blank" rel="noopener noreferrer">Telegram Discussion group</a>
-                  or open a GitHub Issue on the relevant repository — attach <code>/sdcard/Download/coretype-diag.txt</code>
-                  (exported from the CoreType WebUI) for fast troubleshooting.
-                </p>
-              </details>
+          <div class="release-card reveal" data-repo="CoreSurface">
+            <div class="release-head">
+              <strong>CoreSurface</strong>
+              <span class="ver-tag" id="rel-tag-CoreSurface">v1.2.0</span>
+            </div>
+            <p class="release-date" id="rel-date-CoreSurface">Latest stable release</p>
+            <div class="release-assets" id="rel-assets-CoreSurface">
+              <a class="asset-link" href="https://github.com/mystivara-creator/CoreSurface/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span>View Release Assets</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="release-card reveal" data-repo="CoreType">
+            <div class="release-head">
+              <strong>CoreType</strong>
+              <span class="ver-tag" id="rel-tag-CoreType">v1.2.1</span>
+            </div>
+            <p class="release-date" id="rel-date-CoreType">Latest stable release</p>
+            <div class="release-assets" id="rel-assets-CoreType">
+              <a class="asset-link" href="https://github.com/mystivara-creator/CoreType/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span>View Release Assets</span>
+                <span>→</span>
+              </a>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- ==================== PAGE 5: LIVE RELEASES ==================== -->
-    <div class="page-view" data-page="releases">
-      <section class="section page-top">
-        <div class="wrap">
-          <div class="section-head section-head-row reveal">
+    <!-- ==================== 06 · FAQ ==================== -->
+    <section id="faq" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">06 · Frequently Asked Questions</p>
+          <h2>Common questions, direct answers.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>Can I run CoreFlow-Engine, CoreSurface, and CoreType together?</summary>
+            <p>
+              Yes. All three modules are engineered to be 100% orthogonal. CoreFlow manages kernel/scheduler
+              tuning, CoreSurface unlocks HyperOS features at boot, and CoreType operates strictly on font
+              XMLs and <code>/dev/.coretype/</code> with zero overlap.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Will banking or e-wallet apps crash when using CoreType on KernelSU-Next?</summary>
+            <p>
+              No. CoreType maps all SF Pro masters exclusively onto existing stock <code>/system/fonts/</code>
+              filenames (zero non-stock filenames in XML). When a banking app has <strong>Umount modules = ON</strong>,
+              it seamlessly falls back to stock fonts with zero <code>minikin::Font::prepareFont</code> crashes.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Which HyperOS and Android versions are supported?</summary>
+            <p>
+              CoreType supports <strong>HyperOS 1, 2, 3, and 4</strong> across <strong>Android 12–17 (ARM64)</strong>.
+              CoreSurface targets Xiaomi, Redmi, and POCO devices running HyperOS, while CoreFlow-Engine supports
+              modern Android ARM64 kernels.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why do some Xiaomi apps like GetApps, App Vault, or Mi Browser still show MiSans?</summary>
+            <p>
+              Those specific Xiaomi global apps hard-bundle signed <code>mi_sans_*.otf</code> files directly inside
+              their <code>base.apk</code> resources instead of reading Android's system fonts. System UI, Settings,
+              Play Store, Gmail, Chrome, Gboard, WhatsApp, and standard apps all render SF Pro cleanly.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I report bugs, share diagnostics, or request support for another OS?</summary>
+            <p>
+              Join our <a class="inline-link" href="https://t.me/VaraProjectsDiscussion" target="_blank" rel="noopener noreferrer">Telegram Discussion group</a>
+              or open a GitHub Issue on the relevant repository — attach <code>/sdcard/Download/coretype-diag.txt</code>
+              (exported from the CoreType WebUI) for fast troubleshooting.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 · COMMUNITY, SUPPORT & SOCIALS ==================== -->
+    <section id="community" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">07 · Community &amp; Support</p>
+          <h2>Stay connected &amp; support independent engineering.</h2>
+          <p class="section-sub">
+            Follow release announcements, discuss device tuning with the community, or support
+            ongoing development across the Mystivara Ecosystem.
+          </p>
+        </div>
+
+        <div class="community-primary">
+          <a class="community-card community-support reveal" href="https://sociabuzz.com/hylentzzbroo" target="_blank" rel="noopener noreferrer">
+            <div class="community-card-top">
+              <span class="comm-badge">Support &amp; Donate</span>
+              <span class="comm-arrow">↗</span>
+            </div>
+            <h3>Support via SociaBuzz</h3>
+            <p>All Mystivara modules are free and open-source. Your support helps sustain testing devices, kernel builds, and future projects.</p>
+            <span class="meta-mono">sociabuzz.com/hylentzzbroo</span>
+          </a>
+
+          <a class="community-card reveal" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
+            <div class="community-card-top">
+              <span class="comm-badge">Telegram Channel</span>
+              <span class="comm-arrow">↗</span>
+            </div>
+            <h3>@VaraProjects</h3>
+            <p>Official release changelogs, early previews, build announcements, and ecosystem updates.</p>
+            <span class="meta-mono">t.me/VaraProjects</span>
+          </a>
+
+          <a class="community-card reveal" href="https://t.me/VaraProjectsDiscussion" target="_blank" rel="noopener noreferrer">
+            <div class="community-card-top">
+              <span class="comm-badge">Community Group</span>
+              <span class="comm-arrow">↗</span>
+            </div>
+            <h3>@VaraProjectsDiscussion</h3>
+            <p>Ask setup questions, share diagnostic logs, compare curves, and discuss CoreFlow / HyperOS tuning.</p>
+            <span class="meta-mono">t.me/VaraProjectsDiscussion</span>
+          </a>
+        </div>
+
+        <div class="social-grid reveal">
+          <a class="social-tile" href="https://youtube.com/@mystivara1?si=bAb-f1V9Q51AGBKC" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
+              <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
+            </svg>
             <div>
-              <p class="eyebrow">04 · Release Center</p>
-              <h1>Live GitHub Releases</h1>
-              <p class="section-sub">
-                Automatically synced with GitHub Releases — every new version tag published via CI
-                appears here immediately with direct ZIP downloads.
-              </p>
+              <strong>YouTube · Primary</strong>
+              <span>@mystivara1</span>
             </div>
-            <span class="sync-status" id="release-sync-status">Checking GitHub…</span>
-          </div>
+          </a>
 
-          <div class="release-grid" id="release-grid">
-            <div class="release-card reveal" data-repo="CoreFlow-Engine">
-              <div class="release-head">
-                <strong>CoreFlow-Engine</strong>
-                <span class="ver-tag" id="rel-tag-CoreFlow-Engine">v6.1.1</span>
-              </div>
-              <p class="release-date" id="rel-date-CoreFlow-Engine">Latest stable release</p>
-              <div class="release-assets" id="rel-assets-CoreFlow-Engine">
-                <a class="asset-link" href="https://github.com/mystivara-creator/CoreFlow-Engine/releases/latest" target="_blank" rel="noopener noreferrer">
-                  <span>View Release Assets</span>
-                  <span>→</span>
-                </a>
-              </div>
+          <a class="social-tile" href="https://youtube.com/@hylentzz?si=H1dS6xeB5AoJHWT7" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
+              <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
+            </svg>
+            <div>
+              <strong>YouTube · Channel 2</strong>
+              <span>@hylentzz</span>
             </div>
+          </a>
 
-            <div class="release-card reveal" data-repo="CoreSurface">
-              <div class="release-head">
-                <strong>CoreSurface</strong>
-                <span class="ver-tag" id="rel-tag-CoreSurface">v1.2.0</span>
-              </div>
-              <p class="release-date" id="rel-date-CoreSurface">Latest stable release</p>
-              <div class="release-assets" id="rel-assets-CoreSurface">
-                <a class="asset-link" href="https://github.com/mystivara-creator/CoreSurface/releases/latest" target="_blank" rel="noopener noreferrer">
-                  <span>View Release Assets</span>
-                  <span>→</span>
-                </a>
-              </div>
+          <a class="social-tile" href="https://instagram.com/mystivara" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <div>
+              <strong>Instagram</strong>
+              <span>@mystivara</span>
             </div>
+          </a>
 
-            <div class="release-card reveal" data-repo="CoreType">
-              <div class="release-head">
-                <strong>CoreType</strong>
-                <span class="ver-tag" id="rel-tag-CoreType">v1.2.1</span>
-              </div>
-              <p class="release-date" id="rel-date-CoreType">Latest stable release</p>
-              <div class="release-assets" id="rel-assets-CoreType">
-                <a class="asset-link" href="https://github.com/mystivara-creator/CoreType/releases/latest" target="_blank" rel="noopener noreferrer">
-                  <span>View Release Assets</span>
-                  <span>→</span>
-                </a>
-              </div>
+          <a class="social-tile" href="https://www.threads.net/@mystivara" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12a7 7 0 1 0-7 7c3.6 0 6-1.8 6-5.2 0-2.6-1.7-4.3-4.3-4.3-2.2 0-3.7 1.3-3.7 3.1 0 1.6 1.2 2.7 2.8 2.7 1.7 0 2.8-1 3-2.6" />
+              <path d="M15.8 11.7c0-2.2-1.4-3.7-3.7-3.7-1.4 0-2.6.5-3.3 1.4" />
+            </svg>
+            <div>
+              <strong>Threads</strong>
+              <span>@mystivara</span>
             </div>
-          </div>
+          </a>
+
+          <a class="social-tile" href="https://www.pinterest.com/mystivara/" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.6 19.6l1.7-7.1" />
+              <path d="M10.8 13.8c.5.7 1.4 1.1 2.4 1.1 2.2 0 3.7-1.9 3.7-4.3 0-2.3-1.8-4-4.5-4-3 0-4.8 2-4.8 4.4 0 1.1.4 2 1.1 2.4" />
+            </svg>
+            <div>
+              <strong>Pinterest</strong>
+              <span>@mystivara</span>
+            </div>
+          </a>
+
+          <a class="social-tile" href="https://www.facebook.com/share/1EVJ8AWYkQ/" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21" />
+            </svg>
+            <div>
+              <strong>Facebook</strong>
+              <span>Mystivara</span>
+            </div>
+          </a>
+
+          <a class="social-tile" href="https://github.com/mystivara-creator" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.4-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+            </svg>
+            <div>
+              <strong>GitHub</strong>
+              <span>@mystivara-creator</span>
+            </div>
+          </a>
         </div>
-      </section>
-    </div>
-
-    <!-- ==================== PAGE 6: COMMUNITY & SOCIALS ==================== -->
-    <div class="page-view" data-page="community">
-      <section class="section page-top">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">05 · Community &amp; Support</p>
-            <h1>Stay connected &amp; support independent engineering.</h1>
-            <p class="section-sub">
-              Follow release announcements, discuss device tuning with the community, or support
-              ongoing development across the Mystivara Ecosystem.
-            </p>
-          </div>
-
-          <div class="community-primary">
-            <a class="community-card community-support reveal" href="https://sociabuzz.com/hylentzzbroo" target="_blank" rel="noopener noreferrer">
-              <div class="community-card-top">
-                <span class="comm-badge">Support &amp; Donate</span>
-                <span class="comm-arrow">↗</span>
-              </div>
-              <h3>Support via SociaBuzz</h3>
-              <p>All Mystivara modules are free and open-source. Your support helps sustain testing devices, kernel builds, and future projects.</p>
-              <span class="meta-mono">sociabuzz.com/hylentzzbroo</span>
-            </a>
-
-            <a class="community-card reveal" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
-              <div class="community-card-top">
-                <span class="comm-badge">Telegram Channel</span>
-                <span class="comm-arrow">↗</span>
-              </div>
-              <h3>@VaraProjects</h3>
-              <p>Official release changelogs, early previews, build announcements, and ecosystem updates.</p>
-              <span class="meta-mono">t.me/VaraProjects</span>
-            </a>
-
-            <a class="community-card reveal" href="https://t.me/VaraProjectsDiscussion" target="_blank" rel="noopener noreferrer">
-              <div class="community-card-top">
-                <span class="comm-badge">Community Group</span>
-                <span class="comm-arrow">↗</span>
-              </div>
-              <h3>@VaraProjectsDiscussion</h3>
-              <p>Ask setup questions, share diagnostic logs, compare curves, and discuss CoreFlow / HyperOS tuning.</p>
-              <span class="meta-mono">t.me/VaraProjectsDiscussion</span>
-            </a>
-          </div>
-
-          <div class="social-grid reveal">
-            <a class="social-tile" href="https://youtube.com/@mystivara1?si=bAb-f1V9Q51AGBKC" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
-                <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
-              </svg>
-              <div>
-                <strong>YouTube · Primary</strong>
-                <span>@mystivara1</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://youtube.com/@hylentzz?si=H1dS6xeB5AoJHWT7" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
-                <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
-              </svg>
-              <div>
-                <strong>YouTube · Channel 2</strong>
-                <span>@hylentzz</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://instagram.com/mystivara" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-              </svg>
-              <div>
-                <strong>Instagram</strong>
-                <span>@mystivara</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://www.threads.net/@mystivara" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12a7 7 0 1 0-7 7c3.6 0 6-1.8 6-5.2 0-2.6-1.7-4.3-4.3-4.3-2.2 0-3.7 1.3-3.7 3.1 0 1.6 1.2 2.7 2.8 2.7 1.7 0 2.8-1 3-2.6" />
-                <path d="M15.8 11.7c0-2.2-1.4-3.7-3.7-3.7-1.4 0-2.6.5-3.3 1.4" />
-              </svg>
-              <div>
-                <strong>Threads</strong>
-                <span>@mystivara</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://www.pinterest.com/mystivara/" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.6 19.6l1.7-7.1" />
-                <path d="M10.8 13.8c.5.7 1.4 1.1 2.4 1.1 2.2 0 3.7-1.9 3.7-4.3 0-2.3-1.8-4-4.5-4-3 0-4.8 2-4.8 4.4 0 1.1.4 2 1.1 2.4" />
-              </svg>
-              <div>
-                <strong>Pinterest</strong>
-                <span>@mystivara</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://www.facebook.com/share/1EVJ8AWYkQ/" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21" />
-              </svg>
-              <div>
-                <strong>Facebook</strong>
-                <span>Mystivara</span>
-              </div>
-            </a>
-
-            <a class="social-tile" href="https://github.com/mystivara-creator" target="_blank" rel="noopener noreferrer">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 19c-4.3 1.4-4.3-2.4-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
-              </svg>
-              <div>
-                <strong>GitHub</strong>
-                <span>@mystivara-creator</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -750,15 +771,36 @@
         </p>
       </div>
       <div class="footer-links">
-        <a href="#overview" data-route="overview">Overview</a>
-        <a href="#ecosystem" data-route="ecosystem">Ecosystem</a>
-        <a href="#releases" data-route="releases">Releases</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#github-stats">GitHub</a>
+        <a href="#releases">Releases</a>
         <a href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a href="https://sociabuzz.com/hylentzzbroo" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261128b"></script>
+  <!-- Easter Egg Toast Pill (Android Developer Mode style) -->
+  <div id="egg-toast" class="egg-toast" role="status" aria-live="polite"></div>
+
+  <!-- Easter Egg Modal: Mystivara Developer Console (Unlocked by tapping "Mystivara" 5x) -->
+  <div id="dev-modal" class="dev-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
+    <div class="dev-dialog">
+      <div class="dev-titlebar">
+        <div class="dev-dots" aria-hidden="true">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        </div>
+        <span id="dev-modal-title" class="dev-title">mystivara@ecosystem:~# dev-console</span>
+        <button id="dev-close" class="dev-close" type="button" aria-label="Close Developer Console">×</button>
+      </div>
+      <pre class="dev-output" id="dev-output"></pre>
+      <div class="dev-actions">
+        <button id="dev-diag-btn" class="btn btn-primary btn-xs" type="button">Run Stack Check</button>
+        <button id="dev-copy-btn" class="btn btn-secondary btn-xs" type="button">Copy System Info</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261128c"></script>
 </body>
 </html>

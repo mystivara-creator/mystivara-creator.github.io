@@ -1043,7 +1043,57 @@ code {
   color: var(--text-secondary);
 }
 
-/* ==================== FOCUSED PAGE ROUTING & APPLE/XIAOMI SCROLL CHOREOGRAPHY ==================== */
+/* ==================== GITHUB AVATAR, LIVE TELEMETRY & SCROLL EFFECTS ==================== */
+.brand-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand:active .brand-avatar {
+  transform: scale(0.92);
+}
+
+.founder-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.founder-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.founder-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.founder-handle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+.founder-role {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
 .scroll-progress {
   position: absolute;
   left: 0;
@@ -1061,39 +1111,6 @@ code {
   font-weight: 600;
 }
 
-.page-view {
-  display: none;
-}
-
-.page-view.active {
-  display: block;
-  animation: pageFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.page-top {
-  padding-top: 56px;
-}
-
-.page-top h1 {
-  margin: 0;
-  max-width: 22ch;
-  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-@keyframes pageFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Scroll-triggered Apple/Xiaomi Reveal */
 .reveal {
   opacity: 0;
@@ -1109,77 +1126,245 @@ code {
   transform: none;
 }
 
-/* Overview Quick-Pillar Cards & Banner */
-.overview-grid {
+/* Live GitHub Stats Grid */
+.gh-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-.overview-card {
+.gh-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  text-decoration: none;
+  gap: 4px;
+}
+
+.gh-stat-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.gh-stat-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: var(--text);
+}
+
+.gh-stat-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.gh-stack-card {
+  margin-top: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: var(--shadow-md);
-  transition: border-color 0.2s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
 }
 
-.overview-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-4px);
-}
-
-.overview-top {
+.gh-stack-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-
-.overview-card h3 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.overview-card p {
-  margin: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
   font-size: 14px;
-  color: var(--text-secondary);
-  flex: 1;
 }
 
-.overview-cta {
+.lang-bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  background: var(--bg-alt);
+}
+
+.lang-bar span {
+  display: block;
+  height: 100%;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gh-repo-pulse {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.pulse-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.pulse-item:hover {
+  color: var(--accent);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+/* ==================== EASTER EGG TOAST & DEV CONSOLE MODAL ==================== */
+.egg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
-  margin-top: 6px;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.94);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.editorial-banner {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 34px 32px;
-  box-shadow: var(--shadow-md);
+.egg-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.dev-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dev-dialog {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  background: #101216;
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dev-titlebar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #171a21;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.editorial-banner h2 {
+.dev-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dev-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-r { background: #ff5f56; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #27c93f; }
+
+.dev-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #9ba3b0;
+}
+
+.dev-close {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #9ba3b0;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.dev-close:hover {
+  color: #ffffff;
+}
+
+.dev-output {
   margin: 0;
-  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-  letter-spacing: -0.025em;
+  padding: 18px 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #d0d7de;
+  white-space: pre-wrap;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+
+.dev-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #14171d;
+}
+
+.dev-actions .btn-primary {
+  background: #3b9eff;
+  border-color: #3b9eff;
+  color: #08111f;
+}
+
+.dev-actions .btn-secondary {
+  background: #1d212b;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e6edf3;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1188,18 +1373,15 @@ code {
     transform: none !important;
     transition: none !important;
   }
-  .page-view.active {
-    animation: none !important;
-  }
 }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 900px) {
   .hero-metrics,
-  .steps-grid {
+  .steps-grid,
+  .gh-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .overview-grid,
   .spec-list,
   .release-grid,
   .companion-grid,
@@ -1222,13 +1404,12 @@ code {
     grid-template-columns: 1fr;
   }
   .hero {
-    padding: 56px 0 44px;
+    padding: 48px 0 42px;
   }
   .section {
     padding: 48px 0;
   }
-  .pillar-card,
-  .editorial-banner {
+  .pillar-card {
     padding: 22px 20px;
   }
   .steps-grid,
