@@ -927,6 +927,116 @@ code {
   color: var(--text-muted);
 }
 
+/* ==================== 3-LINE NAVIGATION DRAWER ==================== */
+.nav-drawer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.drawer-inner {
+  padding-top: 20px;
+  padding-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.drawer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.drawer-link {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.drawer-link:hover {
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+
+.drawer-accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ==================== UPCOMING PROJECTS & ROADMAP ==================== */
+.upcoming-block {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.upcoming-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.upcoming-head h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.upcoming-card {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.status-tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.upcoming-card h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.upcoming-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 900px) {
   .hero-metrics,
@@ -936,6 +1046,7 @@ code {
   .spec-list,
   .release-grid,
   .companion-grid,
+  .upcoming-grid,
   .community-primary,
   .principles-grid,
   .callout-grid {
@@ -949,6 +1060,9 @@ code {
 @media (max-width: 620px) {
   .site-nav {
     display: none;
+  }
+  .drawer-inner {
+    grid-template-columns: 1fr;
   }
   .hero {
     padding: 56px 0 44px;

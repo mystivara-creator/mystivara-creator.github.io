@@ -34,8 +34,9 @@
 
       <nav class="site-nav" aria-label="Primary Navigation">
         <a href="#ecosystem">Ecosystem</a>
+        <a href="#upcoming">Roadmap</a>
         <a href="#architecture">Architecture</a>
-        <a href="#guide">Install Guide</a>
+        <a href="#guide">Install</a>
         <a href="#releases">Releases</a>
         <a href="#community">Community</a>
       </nav>
@@ -53,6 +54,41 @@
             <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />
           </svg>
         </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-drawer" title="Menu">
+          <svg id="menu-icon-open" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6.5" x2="20" y2="6.5" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17.5" x2="20" y2="17.5" />
+          </svg>
+          <svg id="menu-icon-close" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Structured 3-Line Navigation Drawer -->
+    <div id="nav-drawer" class="nav-drawer hidden" role="dialog" aria-label="Site Navigation">
+      <div class="wrap drawer-inner">
+        <div class="drawer-col">
+          <span class="drawer-label">Navigate</span>
+          <a href="#ecosystem" class="drawer-link">01 · Core Pillars</a>
+          <a href="#upcoming" class="drawer-link">02 · Upcoming Projects</a>
+          <a href="#architecture" class="drawer-link">03 · Architecture</a>
+          <a href="#guide" class="drawer-link">04 · Install Guide</a>
+          <a href="#releases" class="drawer-link">05 · Live Releases</a>
+          <a href="#faq" class="drawer-link">06 · FAQ</a>
+          <a href="#community" class="drawer-link">07 · Community &amp; Socials</a>
+        </div>
+        <div class="drawer-col">
+          <span class="drawer-label">Quick Links</span>
+          <a href="https://github.com/mystivara-creator/CoreFlow-Engine" target="_blank" rel="noopener noreferrer" class="drawer-link">CoreFlow-Engine ↗</a>
+          <a href="https://github.com/mystivara-creator/CoreSurface" target="_blank" rel="noopener noreferrer" class="drawer-link">CoreSurface ↗</a>
+          <a href="https://github.com/mystivara-creator/CoreType" target="_blank" rel="noopener noreferrer" class="drawer-link">CoreType ↗</a>
+          <a href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer" class="drawer-link">Telegram Channel ↗</a>
+          <a href="https://sociabuzz.com/hylentzzbroo" target="_blank" rel="noopener noreferrer" class="drawer-link drawer-accent">Support via SociaBuzz ↗</a>
+        </div>
       </div>
     </div>
   </header>
@@ -238,6 +274,41 @@
               </div>
               <p>Hardware-calibrated WALT governor, GPU power tuning, and Deep Sleep efficiency research for Redmi Note 15 5G (kunzite).</p>
             </a>
+          </div>
+        </div>
+
+        <!-- Upcoming Projects & Future Ecosystem -->
+        <div class="sub-block upcoming-block" id="upcoming">
+          <div class="upcoming-head">
+            <div>
+              <p class="eyebrow">In Development · What's Next</p>
+              <h3>More Mystivara projects are on the way.</h3>
+              <p class="section-sub">
+                CoreFlow, CoreSurface, and CoreType are only the foundation. New native Android
+                &amp; HyperOS engineering projects are actively being researched and planned — staying
+                true to our zero-bloat, hardware-orthogonal philosophy.
+              </p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://t.me/VaraProjects" target="_blank" rel="noopener noreferrer">
+              Follow Updates on Telegram →
+            </a>
+          </div>
+          <div class="upcoming-grid">
+            <div class="upcoming-card">
+              <span class="status-tag">Active Evolution</span>
+              <h4>CoreFlow-Engine Next-Gen</h4>
+              <p>Expanding our flagship native C++ engine with broader chipset telemetry, refined thermal curves, and deeper Umbrella Kernel synergy.</p>
+            </div>
+            <div class="upcoming-card">
+              <span class="status-tag">Planned R&amp;D</span>
+              <h4>New Ecosystem Pillars</h4>
+              <p>Exploring future standalone modules for tactile/haptics refinement, clean audio pipelines, and native device diagnostics — built only when measurable.</p>
+            </div>
+            <div class="upcoming-card">
+              <span class="status-tag">Community Driven</span>
+              <h4>Broader OS Expansion</h4>
+              <p>CoreType v1.2.1 is now a mature HyperOS 1–4 release; future cross-ROM expansion will be driven directly by community feedback and real-device reports.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -534,8 +605,19 @@
               <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
             </svg>
             <div>
-              <strong>YouTube</strong>
+              <strong>YouTube · Primary</strong>
               <span>@mystivara1</span>
+            </div>
+          </a>
+
+          <a class="social-tile" href="https://youtube.com/@hylentzz?si=H1dS6xeB5AoJHWT7" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
+              <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none" />
+            </svg>
+            <div>
+              <strong>YouTube · Channel 2</strong>
+              <span>@hylentzz</span>
             </div>
           </a>
 

@@ -141,8 +141,45 @@
     }
   }
 
+  function initMenuDrawer() {
+    const btn = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("nav-drawer");
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
+    if (!btn || !drawer) return;
+
+    const setOpen = (open) => {
+      drawer.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (iconOpen && iconClose) {
+        iconOpen.classList.toggle("hidden", open);
+        iconClose.classList.toggle("hidden", !open);
+      }
+    };
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(drawer.classList.contains("hidden"));
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!drawer.classList.contains("hidden") && !drawer.contains(e.target) && !btn.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    initMenuDrawer();
     loadAllReleases();
   });
 })();
