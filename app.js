@@ -20,7 +20,7 @@
     downloads: 0,
     versions: {
       "CoreFlow-Engine": "v6.1.1",
-      CoreSurface: "v1.3.0",
+      CoreSurface: "v1.4.0",
       CoreType: "v1.2.1",
     },
   };
