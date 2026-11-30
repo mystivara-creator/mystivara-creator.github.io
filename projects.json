@@ -1,0 +1,155 @@
+{
+  "owner": "mystivara-creator",
+  "updatedAt": "2026-11-30",
+  "categories": [
+    { "id": "all", "label": "All Projects" },
+    { "id": "system", "label": "System & Kernel" },
+    { "id": "hyperos", "label": "HyperOS & UI" },
+    { "id": "typography", "label": "Typography" },
+    { "id": "companion", "label": "Companion & R&D" }
+  ],
+  "projects": [
+    {
+      "id": "coreflow-engine",
+      "repo": "CoreFlow-Engine",
+      "name": "CoreFlow-Engine",
+      "tier": "pillar",
+      "index": "01 · Flagship System Engine",
+      "category": "system",
+      "categoryLabel": "System & Kernel",
+      "fallbackVersion": "v6.1.3",
+      "trackRelease": true,
+      "shortRole": "Native C++ System Engine",
+      "description": "Our founding project and performance backbone. A next-generation native C++ system framework delivering real-time dynamic kernel, scheduler, and thermal tuning with zero sub-shell polling overhead — designed to optionally cooperate with <a class=\"inline-link\" href=\"https://github.com/mystivara-creator/Umbrella-Project\" target=\"_blank\" rel=\"noopener noreferrer\">Umbrella Kernel</a>.",
+      "specs": [
+        "Native C++ autonomous runtime with zero sub-shell fork storms",
+        "Adaptive CPU/GPU/scheduler &amp; thermal balance tuned for daily fluidity",
+        "Clean, reversible architecture with companion app &amp; OTA metadata"
+      ],
+      "meta": "C++20 · Autonomous Kernel & OS Tuning",
+      "architecture": {
+        "domain": "<code>/sys</code> &amp; <code>/proc</code> scheduler, CPU/GPU &amp; thermal",
+        "footprint": "Native C++ daemon",
+        "isolation": "Never modifies font XMLs or display overlays"
+      }
+    },
+    {
+      "id": "coresurface",
+      "repo": "CoreSurface",
+      "name": "CoreSurface",
+      "tier": "pillar",
+      "index": "02 · Flagship Feature Unlock",
+      "category": "hyperos",
+      "categoryLabel": "HyperOS & UI",
+      "fallbackVersion": "v1.5.1",
+      "trackRelease": true,
+      "shortRole": "Xiaomi Flagship Unlock",
+      "description": "A clean, lightweight Xiaomi flagship feature unlock module built for Xiaomi, Redmi, and POCO devices — unlocking native HyperOS visual, camera bridge, and system capabilities without heavy runtime overhead or invasive system edits.",
+      "specs": [
+        "Unlocks Xiaomi flagship HyperOS features across Redmi &amp; POCO hardware",
+        "Pure overlay &amp; property-driven — zero background daemon overhead",
+        "Safe, modular, and easy to maintain across HyperOS 1–4 updates"
+      ],
+      "meta": "Shell · Xiaomi / Redmi / POCO",
+      "architecture": {
+        "domain": "HyperOS flagship feature flags &amp; overlays",
+        "footprint": "0 KB (boot-time overlay)",
+        "isolation": "Zero runtime process, zero kernel sysfs writes"
+      }
+    },
+    {
+      "id": "coretype",
+      "repo": "CoreType",
+      "name": "CoreType",
+      "tier": "pillar",
+      "index": "03 · CoreText-Parity Typography",
+      "category": "typography",
+      "categoryLabel": "Typography",
+      "fallbackVersion": "v1.2.4",
+      "trackRelease": true,
+      "shortRole": "CoreText SF Pro · iOS 26.4 Emoji",
+      "description": "Native Apple CoreText-parity San Francisco Pro &amp; Apple iOS 26.4 Color Emoji engine for HyperOS 1–4 &amp; Android 12–17 (ARM64). Combines Dual-Optical variable masters, dynamic <code>opsz</code> GPOS <code>FeatureVariations</code> (−46 → −26 UPM), a C++20 <code>epoll</code>/<code>inotify</code> watcher, and an optional Pro Zygisk edition.",
+      "specs": [
+        "Dynamic <code>opsz</code> tracking + Semi-Display GMS Bold + 4:1 CJK vertical parity",
+        "Zero-polling C++20 <code>coretype-watchd</code> (&lt; 370 KB private RAM, 0 wakelock)",
+        "KernelSU-umount-safe stock-slot mapping, Bootloop Guard &amp; Pro Zygisk option"
+      ],
+      "meta": "C++20 / Python / Shell · Lite, Full & Pro",
+      "architecture": {
+        "domain": "<code>/dev/.coretype/</code>, font XMLs, GMS font &amp; emoji binds",
+        "footprint": "C++20 <code>epoll</code> (~368 KB private)",
+        "isolation": "Never touches <code>/sys</code> or <code>/proc</code> hardware tuning (choose CoreType or PixelType)"
+      }
+    },
+    {
+      "id": "pixeltype",
+      "repo": "PixelType",
+      "name": "PixelType",
+      "tier": "pillar",
+      "index": "04 · Pixel Material 3 Expressive",
+      "category": "typography",
+      "categoryLabel": "Typography",
+      "fallbackVersion": "v1.0.0",
+      "trackRelease": true,
+      "shortRole": "Google Sans Flex · M3 Expressive",
+      "description": "System-wide Google Sans Flex (Pixel Android 16 Material 3 Expressive) typography engine built into 8 optical-calibrated masters with live <code>ROND</code>/<code>GRAD</code> WebUI presets (Pixel Classic, Expressive M3, Rounded), native <code>pixeltype-watchd</code> <code>epoll</code> daemon, and optional Zygisk FreeType Retina rasterizer.",
+      "specs": [
+        "Official Google Sans Flex v5.000 Android with zero pill or badge vertical shift",
+        "Live <code>ROND</code> roundness presets (0 / 50 / 100) switchable directly from WebUI",
+        "C++20 <code>pixeltype-watchd</code> (~228 KB RAM) + optional Zygisk Retina rasterizer (Pro)"
+      ],
+      "meta": "C++20 / Python / Shell · Lite, Full & Pro",
+      "architecture": {
+        "domain": "<code>/dev/.pixeltype/</code>, Google Sans Flex masters &amp; optional <code>libhwui.so</code> hook",
+        "footprint": "C++20 <code>epoll</code> (~228 KB private)",
+        "isolation": "Never touches <code>/sys</code> or <code>/proc</code> hardware tuning (choose PixelType or CoreType)"
+      }
+    },
+    {
+      "id": "coresurface-leica-companion",
+      "repo": "CoreSurface-Leica-Companion",
+      "name": "CoreSurface-Leica-Companion",
+      "tier": "companion",
+      "category": "hyperos",
+      "categoryLabel": "HyperOS & UI",
+      "tag": "v1.1.1 · Camera Bridge",
+      "fallbackVersion": "v1.1.1",
+      "trackRelease": false,
+      "description": "Clean-room Track 2 Companion Builder &amp; guarded flashable framework for the CoreSurface Leica Camera Bridge on HyperOS 2–4 / Android 14–17. Zero proprietary APKs stored in git."
+    },
+    {
+      "id": "umbrella-project",
+      "repo": "Umbrella-Project",
+      "name": "Umbrella-Project",
+      "tier": "companion",
+      "category": "companion",
+      "categoryLabel": "Companion & R&D",
+      "tag": "Kernel",
+      "trackRelease": false,
+      "description": "Device-specific Android/Linux kernel engineered for measurable responsiveness, energy efficiency, and direct cooperation with CoreFlow-Engine."
+    },
+    {
+      "id": "android-kernel-builder",
+      "repo": "Android-Kernel-Builder",
+      "name": "Android-Kernel-Builder",
+      "tier": "companion",
+      "category": "companion",
+      "categoryLabel": "Companion & R&D",
+      "tag": "CI / TypeScript",
+      "trackRelease": false,
+      "description": "Automated Android kernel compilation pipeline powered by GitHub Actions for repeatable, clean builds."
+    },
+    {
+      "id": "kunzite-coreflow",
+      "repo": "Kunzite-CoreFlow",
+      "name": "Kunzite-CoreFlow",
+      "tier": "companion",
+      "category": "companion",
+      "categoryLabel": "Companion & R&D",
+      "tag": "v2.2.2 · Device R&D",
+      "fallbackVersion": "v2.2.2",
+      "trackRelease": false,
+      "description": "Hardware-calibrated WALT governor, GPU power tuning, and Deep Sleep efficiency research for Redmi Note 15 5G (kunzite)."
+    }
+  ]
+}

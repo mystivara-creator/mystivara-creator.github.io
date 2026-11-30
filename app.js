@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  const OWNER = "mystivara-creator";
-  const REPOS = ["CoreFlow-Engine", "CoreSurface", "CoreType"];
+  const PROJECTS_URL = "projects.json?v=20261130a";
+  const DEFAULT_OWNER = "mystivara-creator";
   const LANG_COLORS = {
     "C++": "#0066cc",
     Shell: "#137a3a",
@@ -13,20 +13,23 @@
     HTML: "#e34c26",
   };
 
+  let owner = DEFAULT_OWNER;
+  let manifest = { owner: DEFAULT_OWNER, categories: [], projects: [] };
+  let activeCategory = "all";
+  let revealObserver = null;
+  let toastTimer = null;
+
+  const releaseCache = {};
+
   const liveSnapshot = {
-    repos: 15,
+    repos: 17,
     stars: 12,
     followers: 1,
     downloads: 0,
-    versions: {
-      "CoreFlow-Engine": "v6.1.1",
-      CoreSurface: "v1.4.1",
-      CoreType: "v1.2.1",
-    },
+    versions: {},
   };
 
-  let toastTimer = null;
-
+  /* ==================== THEME ==================== */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const sun = document.getElementById("theme-icon-sun");
@@ -68,25 +71,34 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
-  /* ==================== APPLE/XIAOMI SCROLL CHOREOGRAPHY ==================== */
+  /* ==================== SCROLL CHOREOGRAPHY ==================== */
+  function observeReveals(root) {
+    const scope = root || document;
+    const reveals = Array.from(scope.querySelectorAll(".reveal:not(.is-visible)"));
+    if (!reveals.length) return;
+
+    if (revealObserver) {
+      reveals.forEach((el) => revealObserver.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    }
+  }
+
   function initScrollEffects() {
-    const reveals = Array.from(document.querySelectorAll(".reveal"));
-    if ("IntersectionObserver" in window && reveals.length) {
-      const obs = new IntersectionObserver(
+    if ("IntersectionObserver" in window) {
+      revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
+              revealObserver.unobserve(entry.target);
             }
           });
         },
         { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
       );
-      reveals.forEach((el) => obs.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add("is-visible"));
     }
+    observeReveals(document);
 
     const sections = Array.from(document.querySelectorAll("section[id]"));
     const navLinks = Array.from(document.querySelectorAll(".site-nav a, .drawer-link"));
@@ -109,7 +121,6 @@
         hero.style.opacity = opacity.toFixed(3);
       }
 
-      // Active section scroll spy
       let currentId = "top";
       const offset = window.scrollY + 140;
       for (const sec of sections) {
@@ -150,12 +161,16 @@
       setOpen(drawer.classList.contains("hidden"));
     });
 
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setOpen(false);
     });
 
     document.addEventListener("click", (e) => {
-      if (!drawer.classList.contains("hidden") && !drawer.contains(e.target) && !btn.contains(e.target)) {
+      if (
+        !drawer.classList.contains("hidden") &&
+        !drawer.contains(e.target) &&
+        !btn.contains(e.target)
+      ) {
         setOpen(false);
       }
     });
@@ -165,20 +180,301 @@
     });
   }
 
+  /* ==================== DATA-DRIVEN PROJECTS.JSON RENDERER ==================== */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getTrackedProjects() {
+    return manifest.projects.filter((p) => p.trackRelease);
+  }
+
+  function getCategoryCount(catId) {
+    if (catId === "all") return manifest.projects.length;
+    return manifest.projects.filter((p) => p.category === catId).length;
+  }
+
+  function renderDrawerProjectLinks() {
+    const box = document.getElementById("drawer-project-links");
+    if (!box) return;
+    const pillars = manifest.projects.filter((p) => p.tier === "pillar");
+    if (!pillars.length) return;
+
+    box.innerHTML = pillars
+      .map(
+        (p) =>
+          `<a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener noreferrer" class="drawer-link">${escapeHtml(p.name)} ↗</a>`
+      )
+      .join("");
+  }
+
+  function renderCategoryFilter() {
+    const container = document.getElementById("category-filter");
+    if (!container) return;
+
+    const categories = manifest.categories.length
+      ? manifest.categories
+      : [{ id: "all", label: "All Projects" }];
+
+    container.innerHTML = "";
+    categories.forEach((cat) => {
+      const count = getCategoryCount(cat.id);
+      if (cat.id !== "all" && count === 0) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `filter-pill${activeCategory === cat.id ? " is-active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", activeCategory === cat.id ? "true" : "false");
+      btn.dataset.category = cat.id;
+      btn.innerHTML = `<span>${escapeHtml(cat.label)}</span><span class="filter-count">${count}</span>`;
+
+      btn.addEventListener("click", () => setActiveCategory(cat.id));
+      container.appendChild(btn);
+    });
+
+    container.onkeydown = (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const tabs = Array.from(container.querySelectorAll(".filter-pill"));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      const next =
+        e.key === "ArrowRight"
+          ? tabs[(idx + 1) % tabs.length]
+          : tabs[(idx - 1 + tabs.length) % tabs.length];
+      next.focus();
+      setActiveCategory(next.dataset.category);
+    };
+  }
+
+  function setActiveCategory(catId) {
+    if (activeCategory === catId) return;
+    activeCategory = catId;
+
+    const tabs = document.querySelectorAll("#category-filter .filter-pill");
+    tabs.forEach((btn) => {
+      const isSelected = btn.dataset.category === catId;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+
+    renderProjectsView(true);
+  }
+
+  function renderProjectsView(instantReveal) {
+    const pillarList = document.getElementById("pillar-list");
+    const companionBlock = document.getElementById("companion-block");
+    const companionGrid = document.getElementById("companion-grid");
+    const filterMeta = document.getElementById("filter-meta");
+
+    const filtered =
+      activeCategory === "all"
+        ? manifest.projects
+        : manifest.projects.filter((p) => p.category === activeCategory);
+
+    const pillars = filtered.filter((p) => p.tier === "pillar");
+    const companions = filtered.filter((p) => p.tier === "companion");
+
+    if (filterMeta) {
+      const catObj = manifest.categories.find((c) => c.id === activeCategory);
+      const label = catObj ? catObj.label : activeCategory;
+      filterMeta.textContent =
+        activeCategory === "all"
+          ? `Showing all ${filtered.length} projects`
+          : `Showing ${filtered.length} of ${manifest.projects.length} · ${label}`;
+    }
+
+    if (pillarList) {
+      if (pillars.length === 0) {
+        pillarList.classList.add("hidden");
+      } else {
+        pillarList.classList.remove("hidden");
+        pillarList.innerHTML = pillars
+          .map((p) => {
+            const cached = releaseCache[p.repo];
+            const version =
+              (cached && cached.tag_name) || liveSnapshot.versions[p.repo] || p.fallbackVersion || "";
+            const dlUrl =
+              (cached && cached.html_url) ||
+              `https://github.com/${owner}/${p.repo}/releases/latest`;
+            const dlLabel = cached && cached.tag_name ? `Download ${cached.tag_name}` : "Download Latest";
+            const repoUrl = `https://github.com/${owner}/${p.repo}`;
+            const specsHtml = (p.specs || []).map((s) => `<li>${s}</li>`).join("");
+            const revealClass = instantReveal ? "reveal is-visible" : "reveal";
+
+            return `
+              <article class="pillar-card ${revealClass}" id="card-${escapeHtml(p.id)}" data-category="${escapeHtml(p.category)}">
+                <div class="pillar-top">
+                  <div>
+                    <span class="pillar-index">${escapeHtml(p.index || "")}</span>
+                    <h3>${escapeHtml(p.name)}</h3>
+                  </div>
+                  <div class="pillar-badges">
+                    <span class="cat-tag">${escapeHtml(p.categoryLabel || p.category)}</span>
+                    ${version ? `<span class="ver-tag" id="ver-${escapeHtml(p.repo)}">${escapeHtml(version)}</span>` : ""}
+                  </div>
+                </div>
+                <p class="pillar-desc">${p.description}</p>
+                ${specsHtml ? `<ul class="spec-list">${specsHtml}</ul>` : ""}
+                <div class="pillar-foot">
+                  <div class="pillar-actions">
+                    <a class="btn btn-primary btn-sm" id="dl-${escapeHtml(p.repo)}" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer">
+                      ${escapeHtml(dlLabel)}
+                    </a>
+                    <a class="btn btn-secondary btn-sm" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">
+                      Source Code
+                    </a>
+                  </div>
+                  <span class="meta-mono" id="meta-${escapeHtml(p.repo)}">${escapeHtml(p.meta || "")}</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+        if (!instantReveal) observeReveals(pillarList);
+      }
+    }
+
+    if (companionBlock && companionGrid) {
+      if (companions.length === 0) {
+        companionBlock.classList.add("hidden");
+      } else {
+        companionBlock.classList.remove("hidden");
+        if (instantReveal) companionBlock.classList.add("is-visible");
+        companionGrid.innerHTML = companions
+          .map((c) => {
+            const repoUrl = `https://github.com/${owner}/${c.repo}`;
+            return `
+              <a class="companion-card" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" data-category="${escapeHtml(c.category)}">
+                <div class="companion-head">
+                  <strong>${escapeHtml(c.name)}</strong>
+                  <span class="meta-mono">${escapeHtml(c.tag || c.fallbackVersion || c.categoryLabel || "")}</span>
+                </div>
+                <p>${c.description}</p>
+              </a>
+            `;
+          })
+          .join("");
+      }
+    }
+  }
+
+  function renderArchitectureTable() {
+    const tbody = document.getElementById("arch-table-body");
+    if (!tbody) return;
+    const rows = manifest.projects.filter((p) => p.architecture);
+    if (!rows.length) return;
+
+    tbody.innerHTML = rows
+      .map(
+        (p) => `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td>${p.architecture.domain}</td>
+            <td>${p.architecture.footprint}</td>
+            <td>${p.architecture.isolation}</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  function renderReleaseSkeletons() {
+    const grid = document.getElementById("release-grid");
+    if (!grid) return;
+    const tracked = getTrackedProjects();
+
+    const dlSub = document.getElementById("gh-downloads-sub");
+    if (dlSub && tracked.length) {
+      dlSub.textContent = tracked
+        .map((p) => p.name.replace("-Engine", ""))
+        .join(" · ");
+    }
+
+    grid.innerHTML = tracked
+      .map((p) => {
+        const ver = liveSnapshot.versions[p.repo] || p.fallbackVersion || "Latest";
+        const latestUrl = `https://github.com/${owner}/${p.repo}/releases/latest`;
+        return `
+          <div class="release-card reveal" data-repo="${escapeHtml(p.repo)}">
+            <div class="release-head">
+              <strong>${escapeHtml(p.name)}</strong>
+              <span class="ver-tag" id="rel-tag-${escapeHtml(p.repo)}">${escapeHtml(ver)}</span>
+            </div>
+            <p class="release-date" id="rel-date-${escapeHtml(p.repo)}">Latest stable release</p>
+            <div class="release-assets" id="rel-assets-${escapeHtml(p.repo)}">
+              <a class="asset-link" href="${escapeHtml(latestUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>View Release Assets</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    observeReveals(grid);
+  }
+
+  async function loadProjectsManifest() {
+    try {
+      const res = await fetch(PROJECTS_URL, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && Array.isArray(data.projects)) {
+        manifest = data;
+        owner = data.owner || DEFAULT_OWNER;
+        for (const p of manifest.projects) {
+          if (p.trackRelease && p.fallbackVersion) {
+            liveSnapshot.versions[p.repo] = p.fallbackVersion;
+          }
+        }
+      }
+    } catch (_) {
+      const pillarList = document.getElementById("pillar-list");
+      const filterMeta = document.getElementById("filter-meta");
+      if (filterMeta) filterMeta.textContent = "Unable to load projects.json";
+      if (pillarList) {
+        pillarList.innerHTML =
+          '<div class="empty-state">Could not load <code>projects.json</code>. Please view repositories directly on <a class="inline-link" href="https://github.com/mystivara-creator" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>';
+      }
+      return false;
+    }
+
+    renderDrawerProjectLinks();
+    renderCategoryFilter();
+    renderProjectsView(false);
+    renderArchitectureTable();
+    renderReleaseSkeletons();
+    return true;
+  }
+
   /* ==================== EASTER EGG: 5-TAP MYSTIVARA DEV CONSOLE ==================== */
   function buildConsoleText(extraLine) {
+    const tracked = getTrackedProjects();
+    const pillarLines = tracked.map((p) => {
+      const label = p.name.replace("-Engine", "").padEnd(13, " ");
+      const ver = liveSnapshot.versions[p.repo] || p.fallbackVersion || "latest";
+      const role = p.shortRole || p.categoryLabel || "Module";
+      return `  ${label} : ${ver}  (${role})`;
+    });
+
     const lines = [
       "mystivara@ecosystem:~# neofetch --stack",
       "--------------------------------------------------",
-      `  Founder       : Mystivara (@${OWNER})`,
-      `  CoreFlow      : ${liveSnapshot.versions["CoreFlow-Engine"]}  (Native C++ System Engine)`,
-      `  CoreSurface   : ${liveSnapshot.versions.CoreSurface}  (Xiaomi Flagship Unlock)`,
-      `  CoreType      : ${liveSnapshot.versions.CoreType}  (CoreText Parity · HyperOS 1-4)`,
+      `  Founder       : Mystivara (@${owner})`,
+      ...pillarLines,
       "--------------------------------------------------",
+      `  Manifest      : projects.json (${manifest.projects.length} projects indexed)`,
       `  GitHub Repos  : ${liveSnapshot.repos} public repositories`,
       `  GitHub Stars  : ${liveSnapshot.stars} stars`,
-      `  Downloads     : ${liveSnapshot.downloads > 0 ? liveSnapshot.downloads : "syncing..."} total release assets`,
-      "  Orthogonality : 100% PASS (/sys vs overlay vs /dev/.coretype)",
+      `  Downloads     : ${liveSnapshot.downloads > 0 ? liveSnapshot.downloads.toLocaleString("en-US") : "syncing..."} total release assets`,
+      "  Orthogonality : 100% PASS (/sys vs overlay vs /dev/ typography)",
       "--------------------------------------------------",
       '  "Built with precision, zero bloat, and sleepless nights."',
     ];
@@ -236,8 +532,9 @@
     if (diagBtn) {
       diagBtn.addEventListener("click", () => {
         const ms = (Math.random() * 1.4 + 0.6).toFixed(2);
+        const count = getTrackedProjects().length;
         out.textContent = buildConsoleText(
-          `[OK] Stack integrity check completed in ${ms} ms — 0 namespace conflicts, 3/3 pillars online.`
+          `[OK] Stack integrity check completed in ${ms} ms — 0 namespace conflicts, ${count}/${count} pillars online.`
         );
       });
     }
@@ -288,8 +585,8 @@
     const statusEl = document.getElementById("gh-sync-status");
     try {
       const [user, repos] = await Promise.all([
-        fetchJson(`https://api.github.com/users/${OWNER}`),
-        fetchJson(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=updated`),
+        fetchJson(`https://api.github.com/users/${owner}`),
+        fetchJson(`https://api.github.com/users/${owner}/repos?per_page=100&sort=updated`),
       ]);
 
       if (user.avatar_url) {
@@ -320,7 +617,6 @@
         setTxt("gh-since", `Active since ${new Date(user.created_at).getFullYear()}`);
       }
 
-      // Compute primary language distribution across real repos
       const counts = {};
       for (const r of repos) {
         if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
@@ -345,7 +641,6 @@
         }
       }
 
-      // Recently updated repos pulse
       const pulse = document.getElementById("gh-repo-pulse");
       if (pulse && Array.isArray(repos)) {
         pulse.innerHTML = "";
@@ -355,7 +650,7 @@
           a.href = r.html_url;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.innerHTML = `<span class="pulse-dot"></span><strong>${r.name}</strong><span>(${r.language || "Docs"})</span>`;
+          a.innerHTML = `<span class="pulse-dot"></span><strong>${escapeHtml(r.name)}</strong><span>(${escapeHtml(r.language || "Docs")})</span>`;
           pulse.appendChild(a);
         });
       }
@@ -367,8 +662,10 @@
   }
 
   function renderRelease(repo, data) {
+    releaseCache[repo] = data;
+
     const tag = data.tag_name || "";
-    const url = data.html_url || `https://github.com/${OWNER}/${repo}/releases/latest`;
+    const url = data.html_url || `https://github.com/${owner}/${repo}/releases/latest`;
     const assets = Array.isArray(data.assets) ? data.assets : [];
 
     if (tag) liveSnapshot.versions[repo] = tag;
@@ -389,8 +686,10 @@
 
     if (assetsBox) {
       assetsBox.innerHTML = "";
-      const zips = assets.filter((a) => a.name && a.name.endsWith(".zip"));
-      const list = zips.length > 0 ? zips : assets.slice(0, 3);
+      const packages = assets.filter(
+        (a) => a.name && (a.name.endsWith(".zip") || a.name.endsWith(".apk"))
+      );
+      const list = packages.length > 0 ? packages : assets.slice(0, 3);
       if (list.length === 0) {
         const a = document.createElement("a");
         a.className = "asset-link";
@@ -411,7 +710,7 @@
         nameSpan.textContent = asset.name;
         const sizeSpan = document.createElement("span");
         sizeSpan.className = "asset-size";
-        sizeSpan.textContent = formatSize(asset.size) || "ZIP";
+        sizeSpan.textContent = formatSize(asset.size) || "FILE";
         a.appendChild(nameSpan);
         a.appendChild(sizeSpan);
         assetsBox.appendChild(a);
@@ -421,17 +720,20 @@
 
   async function loadAllReleases() {
     const statusEl = document.getElementById("release-sync-status");
+    const tracked = getTrackedProjects();
+    if (!tracked.length) return;
+
     let okCount = 0;
     let totalDownloads = 0;
 
     await Promise.all(
-      REPOS.map(async (repo) => {
+      tracked.map(async (p) => {
         try {
           const releases = await fetchJson(
-            `https://api.github.com/repos/${OWNER}/${repo}/releases?per_page=10`
+            `https://api.github.com/repos/${owner}/${p.repo}/releases?per_page=10`
           );
           if (Array.isArray(releases) && releases.length > 0) {
-            renderRelease(repo, releases[0]);
+            renderRelease(p.repo, releases[0]);
             okCount += 1;
             for (const rel of releases) {
               for (const asset of rel.assets || []) {
@@ -451,16 +753,20 @@
 
     if (statusEl) {
       statusEl.textContent =
-        okCount > 0 ? `Synced · ${okCount}/${REPOS.length} Live` : "Static Fallback";
+        okCount > 0 ? `Synced · ${okCount}/${tracked.length} Live` : "Static Fallback";
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     initTheme();
     initMenuDrawer();
     initScrollEffects();
     initBrandEasterEgg();
+
+    const loaded = await loadProjectsManifest();
     loadGitHubProfileAndStats();
-    loadAllReleases();
+    if (loaded) {
+      loadAllReleases();
+    }
   });
 })();
