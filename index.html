@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
   <meta name="google-site-verification" content="EIlUYEjSfu6FAGP0umoYsSFa48V7H1Ln1jrblElo0r8" />
   <title>Mystivara — Precision System Engineering for HyperOS &amp; Android</title>
   <meta
     name="description"
-    content="Official hub of the Mystivara Ecosystem: CoreFlow-Engine (Native C++ system & kernel tuning), CoreSurface (Xiaomi flagship feature unlock), CoreType (Apple CoreText-parity SF Pro & iOS 26.4 Emoji), and PixelType (Google Sans Flex Material 3 Expressive typography engine)."
+    content="Mystivara Ecosystem for HyperOS & Android: CoreFlow-Engine, CoreSurface, CoreType (SF Pro & iOS Emoji), and PixelType (Google Sans Flex M3 Expressive)."
   />
+  <meta name="author" content="Mystivara" />
   <link rel="canonical" href="https://mystivara-creator.github.io/" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="keywords" content="Mystivara, CoreFlow-Engine, CoreSurface, CoreType, PixelType, Google Sans Flex, HyperOS, Android, KernelSU, Magisk, SF Pro, Apple Emoji, Xiaomi" />
+  <meta property="og:site_name" content="Mystivara Ecosystem" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Mystivara Ecosystem — CoreFlow · CoreSurface · CoreType · PixelType" />
   <meta
     property="og:description"
@@ -21,34 +26,148 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mystivara-creator.github.io/" />
   <meta property="og:image" content="https://github.com/mystivara-creator.png?size=460" />
+  <meta property="og:image:alt" content="Mystivara Ecosystem GitHub Avatar" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Mystivara Ecosystem — CoreFlow · CoreSurface · CoreType · PixelType" />
   <meta name="twitter:description" content="Precision native system modules for HyperOS 1–4 and Android 12–17." />
   <meta name="twitter:image" content="https://github.com/mystivara-creator.png?size=460" />
+  <meta name="twitter:image:alt" content="Mystivara Ecosystem GitHub Avatar" />
   <link rel="icon" href="https://github.com/mystivara-creator.png?size=64" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Mystivara Ecosystem",
-    "url": "https://mystivara-creator.github.io/",
-    "description": "Official hub of CoreFlow-Engine, CoreSurface, CoreType, and PixelType — precision native Android & HyperOS system engineering by Mystivara.",
-    "author": {
-      "@type": "Person",
-      "name": "Mystivara",
-      "url": "https://github.com/mystivara-creator",
-      "sameAs": [
-        "https://github.com/mystivara-creator",
-        "https://t.me/VaraProjects",
-        "https://youtube.com/@mystivara1",
-        "https://youtube.com/@hylentzz",
-        "https://instagram.com/mystivara",
-        "https://www.threads.net/@mystivara",
-        "https://www.pinterest.com/mystivara/"
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mystivara-creator.github.io/#website",
+        "name": "Mystivara Ecosystem",
+        "url": "https://mystivara-creator.github.io/",
+        "description": "Official hub of CoreFlow-Engine, CoreSurface, CoreType, and PixelType — precision native Android & HyperOS system engineering by Mystivara.",
+        "inLanguage": "en",
+        "author": { "@id": "https://mystivara-creator.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mystivara-creator.github.io/#person",
+        "name": "Mystivara",
+        "url": "https://github.com/mystivara-creator",
+        "image": "https://github.com/mystivara-creator.png?size=460",
+        "jobTitle": "Independent Android Systems & Native Engineer",
+        "sameAs": [
+          "https://github.com/mystivara-creator",
+          "https://t.me/VaraProjects",
+          "https://youtube.com/@mystivara1",
+          "https://youtube.com/@hylentzz",
+          "https://instagram.com/mystivara",
+          "https://www.threads.net/@mystivara",
+          "https://www.pinterest.com/mystivara/"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://mystivara-creator.github.io/#ecosystem-list",
+        "name": "Mystivara Ecosystem Core Pillars",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "CoreFlow-Engine",
+              "softwareVersion": "v6.1.3",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Android 12-17, HyperOS 1-4",
+              "url": "https://github.com/mystivara-creator/CoreFlow-Engine",
+              "downloadUrl": "https://github.com/mystivara-creator/CoreFlow-Engine/releases/latest",
+              "description": "Next-generation native C++ system engine for Android delivering real-time dynamic kernel, scheduler, and thermal tuning with zero sub-shell overhead.",
+              "author": { "@id": "https://mystivara-creator.github.io/#person" },
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "CoreSurface",
+              "softwareVersion": "v1.5.1",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "HyperOS 1-4, Android 12-17",
+              "url": "https://github.com/mystivara-creator/CoreSurface",
+              "downloadUrl": "https://github.com/mystivara-creator/CoreSurface/releases/latest",
+              "description": "Lightweight Xiaomi flagship feature unlock module for Xiaomi, Redmi, and POCO devices running HyperOS.",
+              "author": { "@id": "https://mystivara-creator.github.io/#person" },
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "CoreType",
+              "softwareVersion": "v1.2.4",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "HyperOS 1-4, Android 12-17",
+              "url": "https://github.com/mystivara-creator/CoreType",
+              "downloadUrl": "https://github.com/mystivara-creator/CoreType/releases/latest",
+              "description": "Native Apple CoreText-parity San Francisco Pro and Apple iOS 26.4 Color Emoji typography engine with C++20 epoll watcher and optional Pro Zygisk edition.",
+              "author": { "@id": "https://mystivara-creator.github.io/#person" },
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "PixelType",
+              "softwareVersion": "v1.0.0",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "HyperOS 1-4, Android 12-17",
+              "url": "https://github.com/mystivara-creator/PixelType",
+              "downloadUrl": "https://github.com/mystivara-creator/PixelType/releases/latest",
+              "description": "System-wide Google Sans Flex (Pixel Android 16 Material 3 Expressive) typography engine with dual-optical opsz, live ROND/GRAD presets, native epoll watcher, and optional Zygisk FreeType Retina rasterizer.",
+              "author": { "@id": "https://mystivara-creator.github.io/#person" },
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://mystivara-creator.github.io/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I run CoreFlow-Engine, CoreSurface, CoreType, and PixelType together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CoreFlow-Engine (kernel/scheduler), CoreSurface (HyperOS unlock), and one typography engine (either CoreType for Apple SF Pro & iOS Emoji or PixelType for Google Sans Flex Material 3 Expressive) are 100% orthogonal and run cleanly together. Because CoreType and PixelType both own system font slots, install only one typography engine at a time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will banking or e-wallet apps crash when using CoreType or PixelType on KernelSU-Next?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both CoreType and PixelType map font masters exclusively onto existing stock /system/fonts/ filenames. When a banking app has Umount modules = ON, it seamlessly falls back to stock fonts with zero minikin::Font::prepareFont crashes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which HyperOS and Android versions are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CoreType and PixelType support HyperOS 1, 2, 3, and 4 across Android 12–17 (ARM64). CoreSurface targets Xiaomi, Redmi, and POCO devices running HyperOS, while CoreFlow-Engine supports modern Android ARM64 kernels."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
+  <link rel="preload" href="projects.json?v=20261130a" as="fetch" crossorigin="anonymous" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -224,6 +343,24 @@
 
         <!-- Core Pillars (rendered dynamically from projects.json) -->
         <div class="pillar-list" id="pillar-list" aria-live="polite">
+          <noscript>
+            <article class="pillar-card">
+              <h3><a class="inline-link" href="https://github.com/mystivara-creator/CoreFlow-Engine">CoreFlow-Engine (v6.1.3)</a></h3>
+              <p class="pillar-desc">Next-generation native C++ system engine for Android delivering real-time dynamic kernel, scheduler, and thermal tuning with zero sub-shell overhead.</p>
+            </article>
+            <article class="pillar-card">
+              <h3><a class="inline-link" href="https://github.com/mystivara-creator/CoreSurface">CoreSurface (v1.5.1)</a></h3>
+              <p class="pillar-desc">Lightweight Xiaomi flagship feature unlock module for Xiaomi, Redmi, and POCO devices running HyperOS 1–4.</p>
+            </article>
+            <article class="pillar-card">
+              <h3><a class="inline-link" href="https://github.com/mystivara-creator/CoreType">CoreType (v1.2.4)</a></h3>
+              <p class="pillar-desc">Native Apple CoreText-parity San Francisco Pro &amp; Apple iOS 26.4 Color Emoji typography engine for HyperOS 1–4 &amp; Android 12–17 (ARM64).</p>
+            </article>
+            <article class="pillar-card">
+              <h3><a class="inline-link" href="https://github.com/mystivara-creator/PixelType">PixelType (v1.0.0)</a></h3>
+              <p class="pillar-desc">System-wide Google Sans Flex (Pixel Android 16 Material 3 Expressive) typography engine with dual-optical opsz, live ROND/GRAD presets, native epoll watcher, and optional Zygisk FreeType Retina rasterizer.</p>
+            </article>
+          </noscript>
           <div class="empty-state">Loading Mystivara Ecosystem modules…</div>
         </div>
 
