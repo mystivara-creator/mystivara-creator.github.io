@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const PROJECTS_URL = "projects.json?v=20261130a";
+  const PROJECTS_URL = "projects.json?v=20261206a";
   const DEFAULT_OWNER = "mystivara-creator";
   const LANG_COLORS = {
     "C++": "#0066cc",
@@ -307,8 +307,13 @@
             const specsHtml = (p.specs || []).map((s) => `<li>${s}</li>`).join("");
             const revealClass = instantReveal ? "reveal is-visible" : "reveal";
 
+            const bannerHtml = p.banner
+              ? `<div class="pillar-banner"><img src="${escapeHtml(p.banner)}?v=20261206a" alt="${escapeHtml(p.name)} banner" width="1376" height="768" loading="lazy" decoding="async" /></div>`
+              : "";
+
             return `
-              <article class="pillar-card ${revealClass}" id="card-${escapeHtml(p.id)}" data-category="${escapeHtml(p.category)}">
+              <article class="pillar-card ${p.banner ? "has-banner " : ""}${revealClass}" id="card-${escapeHtml(p.id)}" data-category="${escapeHtml(p.category)}">
+                ${bannerHtml}
                 <div class="pillar-top">
                   <div>
                     <span class="pillar-index">${escapeHtml(p.index || "")}</span>
