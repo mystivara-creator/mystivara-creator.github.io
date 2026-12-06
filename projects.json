@@ -1,12 +1,27 @@
 {
   "owner": "mystivara-creator",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-06",
   "categories": [
-    { "id": "all", "label": "All Projects" },
-    { "id": "system", "label": "System & Kernel" },
-    { "id": "hyperos", "label": "HyperOS & UI" },
-    { "id": "typography", "label": "Typography" },
-    { "id": "companion", "label": "Companion & R&D" }
+    {
+      "id": "all",
+      "label": "All Projects"
+    },
+    {
+      "id": "system",
+      "label": "System & Kernel"
+    },
+    {
+      "id": "hyperos",
+      "label": "HyperOS & UI"
+    },
+    {
+      "id": "typography",
+      "label": "Typography"
+    },
+    {
+      "id": "companion",
+      "label": "Companion & R&D"
+    }
   ],
   "projects": [
     {
@@ -20,7 +35,7 @@
       "fallbackVersion": "v6.1.3",
       "trackRelease": true,
       "shortRole": "Native C++ System Engine",
-      "description": "Our founding project and performance backbone. A next-generation native C++ system framework delivering real-time dynamic kernel, scheduler, and thermal tuning with zero sub-shell polling overhead — designed to optionally cooperate with <a class=\"inline-link\" href=\"https://github.com/mystivara-creator/Umbrella-Project\" target=\"_blank\" rel=\"noopener noreferrer\">Umbrella Kernel</a>.",
+      "description": "Our founding project and performance backbone. A next-generation native C++ system framework delivering real-time dynamic kernel, scheduler, and thermal tuning with zero sub-shell polling overhead — designed to optionally cooperate with <a class=\"inline-link\" href=\"https://github.com/mystivara-creator/Umbrella-Project\" target=\"_blank\" rel=\"noopener noreferrer\">Karasu (烏) Kernel</a>.",
       "specs": [
         "Native C++ autonomous runtime with zero sub-shell fork storms",
         "Adaptive CPU/GPU/scheduler &amp; thermal balance tuned for daily fluidity",
@@ -34,11 +49,38 @@
       }
     },
     {
+      "id": "karasu",
+      "repo": "Umbrella-Project",
+      "name": "Karasu (烏)",
+      "tier": "pillar",
+      "index": "02 · Android GKI Kernel",
+      "category": "system",
+      "categoryLabel": "System & Kernel",
+      "fallbackVersion": "v0.5.0",
+      "trackRelease": true,
+      "banner": "assets/karasu-banner.jpg",
+      "shortRole": "Android GKI Kernel · Linux 6.6.144 LTS",
+      "description": "Device-specific Android GKI kernel for Redmi Note 15 5G (<code>kunzite</code>), built on Linux 6.6.144 LTS (<code>android15-6.6</code>, KMI generation 8) and engineered for measurable responsiveness and energy efficiency — with direct cooperation with CoreFlow-Engine. Ships in KernelSU-Next v3.4.2 and Vanilla editions.",
+      "specs": [
+        "Linux 6.6.144 LTS · android15-6.6 · KMI gen 8 — 13,828/13,828 stock ABI symbols matched (100%), dm-verity enforcing",
+        "35.75 MiB image, safely under the 36 MiB ABL limit",
+        "Efficiency tuning: <code>WQ_POWER_EFFICIENT</code>, <code>RCU_LAZY</code>, BBR + FQ networking, <code>wbt_mq=0</code>",
+        "Backported MM improvements: memcg, compaction &amp; zsmalloc",
+        "Editions: KernelSU-Next v3.4.2 and Vanilla"
+      ],
+      "meta": "C · Linux 6.6 GKI · KernelSU-Next / Vanilla",
+      "architecture": {
+        "domain": "Kernel image, GKI <code>android15-6.6</code> KMI gen 8 (kunzite)",
+        "footprint": "35.75 MiB (&lt; 36 MiB ABL limit)",
+        "isolation": "Never touches font XMLs or display overlays; 100% stock ABI, dm-verity enforcing"
+      }
+    },
+    {
       "id": "coresurface",
       "repo": "CoreSurface",
       "name": "CoreSurface",
       "tier": "pillar",
-      "index": "02 · Flagship Feature Unlock",
+      "index": "03 · Flagship Feature Unlock",
       "category": "hyperos",
       "categoryLabel": "HyperOS & UI",
       "fallbackVersion": "v1.5.1",
@@ -62,7 +104,7 @@
       "repo": "CoreType",
       "name": "CoreType",
       "tier": "pillar",
-      "index": "03 · CoreText-Parity Typography",
+      "index": "04 · CoreText-Parity Typography",
       "category": "typography",
       "categoryLabel": "Typography",
       "fallbackVersion": "v1.2.4",
@@ -86,7 +128,7 @@
       "repo": "PixelType",
       "name": "PixelType",
       "tier": "pillar",
-      "index": "04 · Pixel Material 3 Expressive",
+      "index": "05 · Pixel Material 3 Expressive",
       "category": "typography",
       "categoryLabel": "Typography",
       "fallbackVersion": "v1.0.0",
@@ -116,17 +158,6 @@
       "fallbackVersion": "v1.1.1",
       "trackRelease": false,
       "description": "Clean-room Track 2 Companion Builder &amp; guarded flashable framework for the CoreSurface Leica Camera Bridge on HyperOS 2–4 / Android 14–17. Zero proprietary APKs stored in git."
-    },
-    {
-      "id": "umbrella-project",
-      "repo": "Umbrella-Project",
-      "name": "Umbrella-Project",
-      "tier": "companion",
-      "category": "companion",
-      "categoryLabel": "Companion & R&D",
-      "tag": "Kernel",
-      "trackRelease": false,
-      "description": "Device-specific Android/Linux kernel engineered for measurable responsiveness, energy efficiency, and direct cooperation with CoreFlow-Engine."
     },
     {
       "id": "android-kernel-builder",
